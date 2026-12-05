@@ -4,7 +4,8 @@
 - Research/tooling repo for `iPhone17,3` iOS 27.0.1 (`24A446`) vs 27.2 (`24B119`): scripts, docs, firmware checksums, and a local-only analysis workflow. No build, test, lint, or CI.
 
 ## What is (and is not) tracked
-- Tracked: `README.md`, `docs/`, `scripts/`, `27.{0.1,2}/checksums.txt.sha1`, `LICENSE`, `.gitignore`, `AGENTS.md`.
+- Tracked: `README.md`, `docs/`, `scripts/`, `pocs/`, `27.{0.1,2}/checksums.txt.sha1`, `LICENSE`, `.gitignore`, `AGENTS.md`.
+- `pocs/cinder27/` is third-party PoC source (no upstream license; see `pocs/README.md` and `pocs/cinder27/PROVENANCE.md`). Do not compile or run it on a device you do not own.
 - NOT tracked (gitignored, never commit): `27.*/data/` (IPSWs + dyld caches), `27.*/extracted_dylibs/` (Apple Mach-O binaries), `27.*/decompiled/` (Cutter/rz-ghidra C), `analysis/` (`ipsw diff` reports). These are Apple firmware or derived code and must stay local to avoid redistribution/DMCA issues.
 - A clone intentionally contains no binaries or decompiled code. `scripts/bootstrap.sh` recreates them.
 

@@ -121,3 +121,22 @@ decompilation. Their section-level changes are in the generated
 - Renames and moves can appear as a removal plus an addition.
 - Re-run the diff yourself if you need a different build pair or additional
   options; see [analysis.md](analysis.md).
+
+## Public PoC validation (2026-12-05)
+
+The vendored Cinder27 lab (`pocs/cinder27/`, third-party; see
+`pocs/README.md`) was built for the device and run on the local vphone machine
+`test` (iPhone17,3, iOS 27.0.1 `24A446`).
+
+- **CVE-2026-112611** (`cg.shading`, CoreGraphics Type-5 shading): crashed the
+  harness. `EXC_BAD_ACCESS` / `SIGSEGV`, `KERN_INVALID_ADDRESS at
+  0x3ff000000000001c`; faulting frame `CoreGraphics cg_shading_type5_draw+1856`
+  through `CGShadingDrawInContextDelegate` → `ripc_DrawShading` → `op_sh` →
+  `CGPDFScannerScan` → `CGContextDrawPDFPage`. This matches the upstream
+  prediction and the advisory's out-of-bounds write.
+- **CVE-2026-112488** (`iio.tiff.direntry`, ImageIO TIFF directory entry):
+  executed without a crash; ImageIO returned zero frames (`decode survived`),
+  so the truncated-count seed did not reach the conversion loop on 27.0.1.
+
+The crash report stays on the guest (not tracked): `Cinder27` `.ips` under
+`/var/mobile/Library/Logs/CrashReporter/`.

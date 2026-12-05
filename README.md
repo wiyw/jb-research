@@ -61,11 +61,23 @@ scripts/bootstrap.sh --no-firmware --decompile
 27.2/                         iOS 27.2 (same layout)
 analysis/                     `ipsw diff` reports (ignored)
 docs/                         Setup, analysis, and assessment guides
+pocs/                         Third-party public PoCs, attributed (tracked)
 scripts/                      Local setup, extraction, and decompilation
 ```
 
 Nothing under `data/`, `extracted_dylibs/`, `decompiled/`, or `analysis/` is
 tracked; those trees exist only after running the scripts.
+
+## Public PoCs
+
+`pocs/cinder27/` vendors the public **Cinder27** lab (author `JBJF`,
+<https://git.jbjflab.top/admin/cinder27>), which targets iOS 27.0.1 `24A446`.
+It contains standalone C triggers and a device harness for 31 of the CVEs in
+Apple's iOS 27.2 advisory (`public-cves.json`). It is third-party work with no
+stated upstream license and is included with attribution only; see
+[pocs/README.md](pocs/README.md) and
+[pocs/cinder27/PROVENANCE.md](pocs/cinder27/PROVENANCE.md). It is fixed in
+27.2; use it only on a device you own.
 
 ## Reverse engineering with Cutter
 

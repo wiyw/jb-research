@@ -59,6 +59,11 @@ dkms.conf
 27.0.1/data
 27.2/data
 
+# Cinder27 build outputs (regenerate with scripts/build-device.sh)
+pocs/cinder27/build/
+pocs/cinder27/dist/
+pocs/cinder27/seeds/
+
 # Local-only reverse-engineering artifacts.
 # These contain Apple binaries or code derived from them and are never
 # committed. Regenerate them with scripts/bootstrap.sh.
