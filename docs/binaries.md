@@ -1,8 +1,10 @@
 # Dylib inventory
 
 The binaries in `extracted_dylibs/` are `arm64e` Mach-O shared libraries pulled
-from the dyld shared cache. This page records what they are, their versions,
-and useful ways to inspect or compare them.
+from the dyld shared cache. They are generated locally by
+`scripts/extract-dylibs.sh` and are not committed or redistributed. This page
+records what they are, their versions, and useful ways to inspect or compare
+them.
 
 ## What each library is
 
