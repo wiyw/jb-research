@@ -107,10 +107,10 @@ the shared cache instead.
 | libxpc.dylib | 3298.2.1 | 3298.42.1 |
 
 `CoreGraphics`, `ImageIO`, `IMCore`, `IMDPersistence`, and `libxpc.dylib` are
-tracked in this repository. CoreGraphics and ImageIO are the focus of the
-committed Ghidra exports. Their section-level changes are in the
-`analysis/.../DYLIBS/` reports if those image names are present in the
-generated diff.
+the default dylib set extracted locally (they are not redistributed).
+CoreGraphics and ImageIO are the focus of the local Cutter/rz-ghidra
+decompilation. Their section-level changes are in the generated
+`analysis/.../DYLIBS/` reports if those image names are present in the diff.
 
 ## Caveats
 

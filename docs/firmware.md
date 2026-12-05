@@ -1,9 +1,9 @@
 # Firmware acquisition and extraction
 
-The IPSWs and the extracted `data/` trees are excluded from git, so a fresh
-clone only contains the decompiled sources, the tracked dylibs, and the diff
-reports. Use [`ipsw`](https://blacktop.github.io/ipsw) (blacktop) to download
-and extract everything again.
+The IPSWs, extracted `data/` trees, dylibs, decompiled C, and diff reports are
+all excluded from git. A fresh clone contains only scripts, documentation, and
+checksums. Use [`ipsw`](https://blacktop.github.io/ipsw) (blacktop) to download
+and extract everything again, or run `scripts/bootstrap.sh`.
 
 ## Install the tooling
 
@@ -65,10 +65,13 @@ ipsw dyld extract "$DSC" libxpc.dylib  -o 27.2/extracted_dylibs
 ```
 
 Repeat with the `24A446__iPhone17,3` cache for the 27.0.1 copies. The result
-is an `arm64e` Mach-O shared library per image, ready to import into Ghidra.
+is an `arm64e` Mach-O shared library per image, ready to open in Cutter (see
+[cutter.md](cutter.md)).
 
 `CoreGraphics`, `ImageIO`, `IMCore`, `IMDPersistence`, and `libxpc.dylib` are
-tracked in git. The `data/` directories are ignored (see `.gitignore`).
+the default set in `scripts/binaries.txt`. The `data/` and
+`extracted_dylibs/` directories are local-only and ignored by git; they are
+never redistributed.
 
 ## Reproduce the diff report
 

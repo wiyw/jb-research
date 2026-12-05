@@ -88,17 +88,22 @@ Terms used throughout this repository.
 : blacktop's CLI for downloading, extracting, diffing, and inspecting Apple
   firmware and Mach-O files.
 
-**Ghidra**
-: NSA's reverse-engineering suite. Used here to disassemble and decompile the
-  extracted dylibs.
+**Cutter**
+: Qt GUI for rizin. Used here to disassemble and decompile the extracted
+  dylibs and to annotate analysis locally.
 
-**Ghidra project (`.gpr` / `.rep`)**
-: The project pointer file and its database directory. The database is local,
-  stateful, and intentionally untracked.
+**rizin**
+: The reverse-engineering framework underneath Cutter. Its CLI drives the
+  headless analysis and decompilation scripts.
 
-**CppExporter**
-: Ghidra's **C/C++** export format. Produces the whole-program `.c` files in
-  `decompiled/`.
+**rz-ghidra**
+: rizin plugin that embeds the Ghidra decompiler. It provides the `pdg`
+  command and backs Cutter's decompiler pane.
+
+**Sleigh (`ghidra.sleighhome`)**
+: Ghidra's processor-spec directory. `cutter-decompile.sh` points
+  `ghidra.sleighhome` at Cutter's bundled `rz_ghidra_sleigh` so `arm64e`
+  decompilation works.
 
 **class-dump**
 : Extract Objective-C declarations from a Mach-O or shared-cache image. In

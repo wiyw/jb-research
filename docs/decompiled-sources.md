@@ -1,55 +1,37 @@
 # Decompiled sources
 
-`decompiled/CoreGraphics.c` and `decompiled/ImageIO.c` are whole-program
-exports from Ghidra's `CppExporter` (**File > Export Program... > C/C++**).
-They are meant to be searched and read alongside the Ghidra project, not
-compiled.
+The C files under `27.0.1/decompiled/` and `27.2/decompiled/` are generated
+locally with Cutter's rizin + rz-ghidra (the Ghidra decompiler). They are
+**not** committed. Generate them with:
 
-## Size
+```sh
+scripts/decompile-all.sh
+# or one binary:
+scripts/cutter-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
+  -o 27.2/decompiled/CoreGraphics.c
+```
 
-| File | Lines | Functions (approx.) |
-| :--- | ----: | ------------------: |
-| `27.0.1/decompiled/CoreGraphics.c` | 1,258,625 | 11,064 |
-| `27.0.1/decompiled/ImageIO.c` | 1,159,763 | 12,058 |
-| `27.2/decompiled/CoreGraphics.c` | 1,261,896 | 11,087 |
-| `27.2/decompiled/ImageIO.c` | 1,164,028 | 12,114 |
-
-The function count is the number of top-level definitions matching a
-`type name(args)` pattern; treat it as an estimate.
+Output is a concatenation of every analyzed function, produced by
+`pdg @@F` in rizin. It is pseudocode meant to be searched and read, not built.
 
 ## What the export contains
 
-Each file starts with the standard Ghidra type preamble:
+Each function is emitted with its recovered signature, for example:
 
 ```c
-typedef unsigned char   undefined;
-typedef unsigned char    bool;
-typedef unsigned char    byte;
-typedef unsigned int    dword;
-...
+int64_t sym._xpc_retain(int64_t param_1)
+{
+    code *UNRECOVERED_JUMPTABLE_00;
+    uint64_t uVar1;
+    ...
+}
 ```
 
-Then come placeholder declarations for classes and structures Ghidra could
-only identify by name:
-
-```c
-typedef struct DisplayListXMLWriterEntryState DisplayListXMLWriterEntryState, *PDisplayListXMLWriterEntryState;
-
-struct DisplayListXMLWriterEntryState { // PlaceHolder Class Structure
-};
-```
-
-Function bodies use demangled C++/Swift names, for example:
-
-```
-CG11DisplayList30enumerateAllResourcesWithBlockEbU13block_pointerFvPKNS_19DisplayListResourceEE_block_invoke
-CG11PDFPageCore15readAnnotationsEv_block_invoke
-CGImageComputeHDRGainMap
-CGImageConvertHDRPixelBufferToSDR
-```
-
-`CG...` names are Objective-C/C++ methods and functions; `_block_invoke`
-suffixes are block literals; `_cold` suffixes are cold-path copies.
+Names come from whatever symbols survived in the shared cache. Demangled
+C++/Swift names appear when available; unnamed code is `fcn.<address>`, and
+imports/Objective-C methods keep `sym.*` names. `rz-ghidra` also emits
+`// WARNING:` comments for bad control flow, missing calling conventions, and
+unmapped variables.
 
 ## Searching it
 
@@ -58,7 +40,7 @@ suffixes are block literals; `_cold` suffixes are cold-path copies.
 grep -n 'CGPDF' 27.2/decompiled/CoreGraphics.c | head -40
 grep -n 'DisplayList' 27.2/decompiled/CoreGraphics.c | head -40
 
-# Find a function body by its mangled name fragment
+# Find a function body by a name fragment
 grep -n 'readAnnotations' 27.2/decompiled/CoreGraphics.c
 
 # ImageIO HDR and metadata paths
@@ -73,8 +55,8 @@ grep -n 'HDRGainMap' 27.0.1/decompiled/ImageIO.c
 grep -n 'HDRGainMap' 27.2/decompiled/ImageIO.c
 ```
 
-For structural comparisons, the `analysis/.../DYLIBS/` reports are faster
-than diffing million-line C files.
+For structural comparisons, the generated `analysis/.../DYLIBS/` reports are
+faster than diffing million-line C files.
 
 ## Limitations
 
@@ -84,16 +66,18 @@ than diffing million-line C files.
   AArch64; authenticated pointer operations may look unusual.
 - Inlining, Swift thunks, and optimized tail calls can make control flow hard
   to follow.
-- The export is not valid, compilable C. Do not try to build it.
-- Names reflect what Ghidra could recover. Unnamed functions appear as
-  `FUN_<address>` and improve only if you rename them in the project.
+- Output is not valid, compilable C. Do not try to build it.
+- Names reflect what rizin recovered. Unnamed functions appear as
+  `fcn.<address>` and improve only if you rename them in Cutter.
 
 ## Recommended workflow
 
-1. Use the `.c` files for fast text search and orientation.
-2. Open the same function in the Ghidra project to follow references, rename
-   symbols, and retype variables.
-3. Keep notes in the Ghidra project rather than editing the exported `.c`.
-4. Re-export only when you want a fresh snapshot of analysis changes.
+1. Generate only the binaries or functions you need.
+2. Use the C for fast text search and orientation.
+3. Open the same function in Cutter (`scripts/open-cutter.sh <binary>`) to
+   follow references, rename symbols, and retype variables.
+4. Keep notes in local Cutter/rizin project state rather than editing the
+   generated C.
+5. Re-run `cutter-decompile.sh` for a fresh snapshot after analysis changes.
 
-See [ghidra.md](ghidra.md) for project creation and export steps.
+See [cutter.md](cutter.md) for the GUI and headless workflow.

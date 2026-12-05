@@ -1,0 +1,5 @@
+CoreGraphics
+ImageIO
+IMCore
+IMDPersistence
+libxpc.dylib

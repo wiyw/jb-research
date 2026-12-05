@@ -57,31 +57,49 @@ complete `--dyld --dyld-arch arm64e` output directory.
 
 ## Missing dylibs after a clone
 
-All published dylibs (`CoreGraphics`, `ImageIO`, `IMCore`, `IMDPersistence`,
-and `libxpc.dylib`) are tracked, so they should appear after cloning. If one is
-missing, restore it from the cache as described in [firmware.md](firmware.md).
+Dylibs are not committed. A fresh clone has no `extracted_dylibs/` until you
+generate them:
 
-## Ghidra
+```sh
+scripts/bootstrap.sh --no-decompile
+# or, with firmware already downloaded:
+scripts/extract-dylibs.sh
+```
 
-**The project will not open / `ghidra.gpr` is missing**
+If only one dylib is missing, re-run `scripts/extract-dylibs.sh`; it pulls the
+whole set listed in `scripts/binaries.txt` from the cache.
 
-The project is untracked by design. Recreate it as described in
-[ghidra.md](ghidra.md): create a non-shared project named `ghidra` in the repo
-root, then import the dylibs.
+## Cutter and rizin
+
+**`rizin not found` or `pdg` is not a command**
+
+Install Cutter (`brew install --cask cutter`) or a standalone rizin with the
+rz-ghidra plugin. The scripts prefer `$RIZIN`, then `rizin` on `PATH`, then the
+binary bundled in `Cutter.app`. See [cutter.md](cutter.md).
+
+**`No sleigh specification for AARCH64`**
+
+The rz-ghidra decompiler cannot find its Sleigh specs. When using Cutter's
+bundle this is set automatically. For a standalone install, point it at the
+plugin's spec directory:
+
+```sh
+GHIDRA_SLEIGH=/path/to/rz_ghidra_sleigh \
+  scripts/cutter-decompile.sh 27.2/extracted_dylibs/ImageIO -f IIOGetHDRGainMap
+```
+
+**Cutter's bundled rizin will not run from a shell**
+
+It is hardened and its rpath is relative to the app bundle. The scripts cache a
+re-signed copy with an absolute rpath at
+`~/.cache/jb-research/cutter-rizin/rizin`. Delete that directory to force it to
+be recreated.
 
 **Import or analysis is very slow**
 
-CoreGraphics and ImageIO are large. Import one binary at a time, let
-auto-analysis finish, and increase memory if needed:
-
-```sh
-GHIDRA_HEADLESS_MAXMEM=8G \
-  /opt/homebrew/Cellar/ghidra/12.2/libexec/support/analyzeHeadless \
-  . ghidra -import 27.2/extracted_dylibs/CoreGraphics -overwrite
-```
-
-For the GUI, increase the Java heap in `support/launch.properties` in your
-Ghidra install.
+CoreGraphics and ImageIO are large. Let analysis finish once, then decompile a
+single function instead of the whole binary. For the GUI, analyze one binary at
+a time.
 
 **Addresses look wrong or class-dump fails on the extracted Mach-O**
 
@@ -93,10 +111,10 @@ ipsw class-dump 27.2/data/24B119__iPhone17,3/dyld_shared_cache_arm64e \
   /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
 ```
 
-**The exported C will not compile**
+**The generated C will not compile**
 
-Expected. The `.c` files are Ghidra pseudocode with placeholder types. Treat
-them as searchable reference; use the Ghidra project for analysis.
+Expected. It is rizin/rz-ghidra pseudocode with reconstructed types. Treat it as
+searchable reference; use Cutter for analysis.
 
 ## ipsw diff
 
@@ -110,11 +128,11 @@ ipsw diff old.ipsw new.ipsw --markdown -o out --cache-max-size 2GiB
 ipsw diff old.ipsw new.ipsw --markdown -o out --no-cache
 ```
 
-**Counts do not match the committed report**
+**Counts do not match a report you generated earlier**
 
-The committed report was generated with `--fw`. Re-run with the same options
-and the same build pair; different `ipsw` versions can also change the
-wording and grouping.
+The report is regenerated locally, so it reflects the `ipsw` version and options
+you used. Re-run `scripts/regenerate-analysis.sh`, which pins `--fw`, and use
+the same build pair.
 
 ## vphone
 
