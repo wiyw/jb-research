@@ -1,0 +1,356 @@
+{
+  "advisory_cves": 172,
+  "covered_cves": 32,
+  "uncovered_cves": 140,
+  "modules": 52,
+  "covered_modules": [
+    {
+      "id": "cg.shading",
+      "cve": "CVE-2026-112611",
+      "tier": "1",
+      "component": "CoreGraphics \u00b7 _cg_shading_type5_draw"
+    },
+    {
+      "id": "cg.shading.sweep",
+      "cve": "CVE-2026-112611",
+      "tier": "1",
+      "component": "CoreGraphics \u00b7 Type-5 shading"
+    },
+    {
+      "id": "cg.cmap",
+      "cve": "CVE-2026-112610",
+      "tier": "3",
+      "component": "CoreGraphics \u00b7 _cmap_convert"
+    },
+    {
+      "id": "iio.tiff.planar",
+      "cve": "CVE-2026-112633 / 112614",
+      "tier": "2",
+      "component": "ImageIO \u00b7 decodeStripPlanar"
+    },
+    {
+      "id": "iio.tiff.trunc",
+      "cve": "CVE-2026-112632",
+      "tier": "2",
+      "component": "ImageIO \u00b7 decodeStripChunky"
+    },
+    {
+      "id": "iio.apng.fctl",
+      "cve": "CVE-2026-112630",
+      "tier": "2",
+      "component": "ImageIO \u00b7 IIO_Reader_PNG::getImageCount"
+    },
+    {
+      "id": "iio.jpeg.marker",
+      "cve": "CVE-2026-112634",
+      "tier": "2",
+      "component": "ImageIO \u00b7 _JPEGFile::processData"
+    },
+    {
+      "id": "iio.jpeg.comment",
+      "cve": "CVE-2026-112571",
+      "tier": "2",
+      "component": "ImageIO \u00b7 ReadUserComment"
+    },
+    {
+      "id": "iio.jpeg.gps",
+      "cve": "CVE-2026-112629",
+      "tier": "2",
+      "component": "ImageIO \u00b7 GPSCopy::processData"
+    },
+    {
+      "id": "iio.dds.bc7",
+      "cve": "CVE-2026-112627",
+      "tier": "2",
+      "component": "ImageIO \u00b7 BCReadPlugin::initialize"
+    },
+    {
+      "id": "iio.ktx2",
+      "cve": "CVE-2026-112625",
+      "tier": "2",
+      "component": "ImageIO \u00b7 KTX2ReadPlugin"
+    },
+    {
+      "id": "arc.iso",
+      "cve": "CVE-2026-112522",
+      "tier": "1",
+      "component": "libarchive \u00b7 build_pathname_utf16be"
+    },
+    {
+      "id": "arc.iso.stress",
+      "cve": "CVE-2026-112522",
+      "tier": "1",
+      "component": "libarchive \u00b7 build_pathname_utf16be"
+    },
+    {
+      "id": "cm.rpu",
+      "cve": "CVE-2026-112688",
+      "tier": "2",
+      "component": "CoreMedia \u00b7 hevcbridgeParseVdrDmDataPayloadExMetadataBlocks"
+    },
+    {
+      "id": "cm.rpu.sweep",
+      "cve": "CVE-2026-112688",
+      "tier": "2",
+      "component": "CoreMedia \u00b7 DOVI RPU"
+    },
+    {
+      "id": "aud.lc3",
+      "cve": "CVE-2026-112638",
+      "tier": "2",
+      "component": "AudioCodecs \u00b7 ACLC3Decoder::AppendInputData"
+    },
+    {
+      "id": "aud.hoa",
+      "cve": "CVE-2026-112546",
+      "tier": "2",
+      "component": "AudioCodecs \u00b7 APACHOADecoder::Initialize"
+    },
+    {
+      "id": "aud.haptic",
+      "cve": "CVE-2026-113907",
+      "tier": "2",
+      "component": "AudioToolbox \u00b7 AVHapticServerInstance"
+    },
+    {
+      "id": "font.cff",
+      "cve": "CVE-2026-112683",
+      "tier": "2",
+      "component": ""
+    },
+    {
+      "id": "mdl.usda",
+      "cve": "CVE-2026-112485",
+      "tier": "2",
+      "component": "Model I/O \u00b7 libusd_ms"
+    },
+    {
+      "id": "iio.appx",
+      "cve": "CVE-2026-112627 / 112561",
+      "tier": "1",
+      "component": "ImageIO \u00b7 _APPx::writeToStream"
+    },
+    {
+      "id": "iio.tiff.direntry",
+      "cve": "CVE-2026-112488",
+      "tier": "2",
+      "component": "ImageIO \u00b7 TIFFReadDirEntry*Array"
+    },
+    {
+      "id": "iio.pdf.raster",
+      "cve": "CVE-2026-112633",
+      "tier": "2",
+      "component": "ImageIO \u00b7 PDFReadPlugin::decodeImageData"
+    },
+    {
+      "id": "iio.pvr",
+      "cve": "CVE-2026-112625",
+      "tier": "3",
+      "component": "ImageIO \u00b7 PVRReadPlugin::initialize"
+    },
+    {
+      "id": "arc.cab",
+      "cve": "CVE-2026-112522",
+      "tier": "2",
+      "component": "libarchive \u00b7 lzx_decode_blocks"
+    },
+    {
+      "id": "aud.immersive",
+      "cve": "CVE-2026-113907",
+      "tier": "2",
+      "component": "AudioToolbox \u00b7 ImmersiveRendererDataMarshaller::Deserialize"
+    },
+    {
+      "id": "aud.drc",
+      "cve": "CVE-2026-113912 / 86972",
+      "tier": "2",
+      "component": "AudioCodecs \u00b7 mpddrc::UniDrcSelection"
+    },
+    {
+      "id": "vid.avc",
+      "cve": "CVE-2026-112416",
+      "tier": "2",
+      "component": ""
+    },
+    {
+      "id": "vid.hevc",
+      "cve": "CVE-2026-112415",
+      "tier": "2",
+      "component": ""
+    },
+    {
+      "id": "font.gdef",
+      "cve": "CVE-2026-112656",
+      "tier": "2",
+      "component": "CoreText \u00b7 GetLigatureCaretPositionsForGlyph"
+    },
+    {
+      "id": "cal.unzip",
+      "cve": "CVE-2026-112619",
+      "tier": "3",
+      "component": "CalendarFoundation \u00b7 _UnzipArchiveWithLimits"
+    },
+    {
+      "id": "cm.fdleak",
+      "cve": "CVE-2026-112706",
+      "tier": "1",
+      "component": "CoreMedia \u00b7 mediaplaybackd.bytestream.xpc"
+    },
+    {
+      "id": "cm.fdleak.boundary",
+      "cve": "CVE-2026-112706",
+      "tier": "2",
+      "component": "CoreMedia \u00b7 mediaplaybackd.bytestream.xpc"
+    },
+    {
+      "id": "kern.ipc",
+      "cve": "CVE-2026-112507 / 112476",
+      "tier": "2",
+      "component": ""
+    },
+    {
+      "id": "kern.decmpfs",
+      "cve": "CVE-2026-113910",
+      "tier": "2",
+      "component": "XNU \u00b7 AppleFSCompressionTypeZlib"
+    },
+    {
+      "id": "probe.hid",
+      "cve": "CVE-2026-112515",
+      "tier": "2",
+      "component": ""
+    },
+    {
+      "id": "probe.ane",
+      "cve": "CVE-2026-112696 / 84494",
+      "tier": "2",
+      "component": "AppleH16ANEInterface"
+    },
+    {
+      "id": "kext.gpt",
+      "cve": "CVE-2026-112554",
+      "tier": "2",
+      "component": "IOStorageFamily"
+    },
+    {
+      "id": "kext.iohid",
+      "cve": "CVE-2026-65385",
+      "tier": "3",
+      "component": "IOKit.framework \u00b7 IOHIDEventAppendEvent"
+    },
+    {
+      "id": "sb.stash",
+      "cve": "CVE-2026-112646",
+      "tier": "3",
+      "component": "SpringBoard \u00b7 SBHomeScreenService"
+    },
+    {
+      "id": "cs.icc",
+      "cve": "CVE-2026-86988",
+      "tier": "2",
+      "component": "ColorSync"
+    }
+  ],
+  "uncovered_modules": [
+    {
+      "id": "arc.rr",
+      "cve": "\u2014",
+      "tier": "3",
+      "component": "libarchive \u00b7 RockRidge CL/PL"
+    },
+    {
+      "id": "kern.baseline",
+      "cve": "\u2014",
+      "tier": "3",
+      "component": "XNU \u00b7 mach_port"
+    },
+    {
+      "id": "probe.privset",
+      "cve": "\u2014",
+      "tier": "3",
+      "component": ""
+    },
+    {
+      "id": "sbx.toctou",
+      "cve": "",
+      "tier": "1",
+      "component": "libsystem_sandbox \u00b7 sandbox_extension_issue_file"
+    },
+    {
+      "id": "tool.ipa",
+      "cve": "\u2014",
+      "tier": "1",
+      "component": "IPASurgeon \u00b7 MachO \u00b7 ZipWriter"
+    },
+    {
+      "id": "tool.zip",
+      "cve": "\u2014",
+      "tier": "1",
+      "component": "ZipWriter + libarchive"
+    },
+    {
+      "id": "tool.macho",
+      "cve": "\u2014",
+      "tier": "1",
+      "component": "MachO \u00b7 MachOInspector"
+    },
+    {
+      "id": "tool.hex",
+      "cve": "\u2014",
+      "tier": "1",
+      "component": "HexTool"
+    },
+    {
+      "id": "tool.container",
+      "cve": "\u2014",
+      "tier": "1",
+      "component": "Container \u00b7 ensureAll / probe / repair / normalize"
+    },
+    {
+      "id": "tool.backup",
+      "cve": "\u2014",
+      "tier": "1",
+      "component": "BackupPane \u00b7 ZipWriter \u00b7 libarchive"
+    },
+    {
+      "id": "tool.paths",
+      "cve": "\u2014",
+      "tier": "1",
+      "component": "Probe \u00b7 FileManager"
+    }
+  ],
+  "covered_cve_list": [
+    "CVE-2026-112415",
+    "CVE-2026-112416",
+    "CVE-2026-112485",
+    "CVE-2026-112488",
+    "CVE-2026-112507",
+    "CVE-2026-112515",
+    "CVE-2026-112522",
+    "CVE-2026-112546",
+    "CVE-2026-112554",
+    "CVE-2026-112571",
+    "CVE-2026-112610",
+    "CVE-2026-112611",
+    "CVE-2026-112619",
+    "CVE-2026-112625",
+    "CVE-2026-112627",
+    "CVE-2026-112629",
+    "CVE-2026-112630",
+    "CVE-2026-112632",
+    "CVE-2026-112633",
+    "CVE-2026-112634",
+    "CVE-2026-112638",
+    "CVE-2026-112646",
+    "CVE-2026-112656",
+    "CVE-2026-112683",
+    "CVE-2026-112688",
+    "CVE-2026-112696",
+    "CVE-2026-112706",
+    "CVE-2026-113907",
+    "CVE-2026-113910",
+    "CVE-2026-113912",
+    "CVE-2026-65385",
+    "CVE-2026-86988"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "cm.rpu": {
+    "note": "Crash was an ABI mismatch: the Cinder27 runner passed a raw UnsafePointer buffer while the in-process CMGetDMVersionLevelFromRPU signature takes a single CFDataRef. Runners.rpuParse in this repo was corrected to pass CFData, so the module now re-parses and honestly reports (parse returned 0, no crash).",
+    "from_run": "run-20261205-141311.jsonl"
+  },
+  "cm.rpu.sweep": {
+    "note": "Same ABI mismatch as cm.rpu. Corrected source now sweeps cleanly (scan complete, no crash).",
+    "from_run": "run-20261205-141311.jsonl"
+  },
+  "cs.icc": {
+    "note": "New local probe for CVE-2026-86988 (ColorSync). Five tag-table variants (declared counts up to 65535, offsets/sizes far outside the profile) all returned nil without crashing; honest negative on this seed.",
+    "from_run": "run-20261205-143345.jsonl"
+  }
+}

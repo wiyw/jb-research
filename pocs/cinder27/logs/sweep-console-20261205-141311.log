@@ -1,0 +1,56 @@
+== installing com.jbjf.cinder27 ==
+data: /private/var/mobile/Containers/Data/Application/631366E0-D1B8-4988-BFF3-41E440B547BF
+results: /Users/greyson/Projects/jb-research/pocs/cinder27/logs/run-20261205-141311.jsonl
+cg.shading           CVE-2026-112611        died        2000ms cg_shading_type5_draw
+cg.shading.sweep     CVE-2026-112611        died        3000ms RenderTriangleMesh
+cg.cmap              CVE-2026-112610        completed      6ms 
+iio.tiff.planar      CVE-2026-112633 / 112614 completed      9ms 
+iio.tiff.trunc       CVE-2026-112632        completed     10ms 
+iio.apng.fctl        CVE-2026-112630        completed      7ms 
+iio.jpeg.marker      CVE-2026-112634        completed     10ms 
+iio.jpeg.comment     CVE-2026-112571        completed      5ms 
+iio.jpeg.gps         CVE-2026-112629        completed     15ms 
+iio.dds.bc7          CVE-2026-112627        completed     13ms 
+iio.ktx2             CVE-2026-112625        completed     15ms 
+arc.iso              CVE-2026-112522        completed     10ms 
+arc.iso.stress       CVE-2026-112522        completed      6ms 
+cm.rpu               CVE-2026-112688        died        2000ms __CF_IS_OBJC
+cm.rpu.sweep         CVE-2026-112688        died        2000ms __CF_IS_OBJC
+aud.lc3              CVE-2026-112638        completed     22ms 
+aud.hoa              CVE-2026-112546        completed     15ms 
+aud.haptic           CVE-2026-113907        completed    480ms 
+font.cff             CVE-2026-112683        completed      9ms 
+mdl.usda             CVE-2026-112485        completed    199ms 
+iio.appx             CVE-2026-112627 / 112561 completed     15ms 
+iio.tiff.direntry    CVE-2026-112488        completed     12ms 
+iio.pdf.raster       CVE-2026-112633        completed     10ms 
+iio.pvr              CVE-2026-112625        completed     11ms 
+arc.cab              CVE-2026-112522        completed      5ms 
+arc.rr               —                    completed      3ms 
+aud.immersive        CVE-2026-113907        completed    107ms 
+aud.drc              CVE-2026-113912 / 86972 completed     10ms 
+vid.avc              CVE-2026-112416        completed      9ms 
+vid.hevc             CVE-2026-112415        completed      8ms 
+font.gdef            CVE-2026-112656        completed      6ms 
+cal.unzip            CVE-2026-112619        completed      5ms 
+cm.fdleak            CVE-2026-112706        completed     25ms 
+cm.fdleak.boundary   CVE-2026-112706        completed     13ms 
+kern.ipc             CVE-2026-112507 / 112476 completed     26ms 
+kern.decmpfs         CVE-2026-113910        completed     25ms 
+kern.baseline        —                    completed      4ms 
+probe.hid            CVE-2026-112515        completed      8ms 
+probe.ane            CVE-2026-112696 / 84494 completed     11ms 
+probe.privset        —                    completed     17ms 
+kext.gpt             CVE-2026-112554        completed      7ms 
+kext.iohid           CVE-2026-65385         completed      9ms 
+sb.stash             CVE-2026-112646        completed      4ms 
+sbx.toctou           1                      completed     16ms 
+tool.ipa             —                    completed     70ms 
+tool.zip             —                    completed     46ms 
+tool.macho           —                    completed      8ms 
+tool.hex             —                    completed      6ms 
+tool.container       —                    completed     24ms 
+tool.backup          —                    completed     19ms 
+tool.paths           —                    completed     14ms 
+wrote /Users/greyson/Projects/jb-research/pocs/cinder27/logs/run-20261205-141311.jsonl (51 modules)
+wrote /Users/greyson/Projects/jb-research/pocs/cinder27/logs/VALIDATION.md

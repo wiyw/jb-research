@@ -1,0 +1,270 @@
+{"app_name":"Cinder27","timestamp":"2026-12-05 14:33:55.00 -0800","app_version":"2.0","slice_uuid":"2b436681-80be-3f4b-8ce8-0fca8261fcc2","build_version":"3","platform":2,"bundleID":"com.jbjf.cinder27","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"iPhone OS 27.0.1 (24A446)","roots_installed":0,"name":"Cinder27","incident_id":"7B3B69BC-CF06-4A21-8FBB-C180A9F93187"}
+{
+  "uptime" : 1800,
+  "procRole" : "Foreground",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "iPhone17,3",
+  "coalitionID" : 399,
+  "osVersion" : {
+    "isEmbedded" : true,
+    "train" : "iPhone OS 27.0.1",
+    "releaseType" : "User",
+    "build" : "24A446"
+  },
+  "captureTime" : "2026-12-05 14:33:52.7961 -0800",
+  "codeSigningMonitor" : 4294967295,
+  "incident" : "7B3B69BC-CF06-4A21-8FBB-C180A9F93187",
+  "pid" : 749,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-12-05 14:33:50.6947 -0800",
+  "procStartAbsTime" : 43611653587,
+  "procExitAbsTime" : 43661005759,
+  "procName" : "Cinder27",
+  "procPath" : "\/private\/var\/containers\/Bundle\/Application\/4EA31A12-735F-40BE-8A4E-B2E9FC6E1490\/Cinder27.app\/Cinder27",
+  "bundleInfo" : {"CFBundleShortVersionString":"2.0","CFBundleVersion":"3","CFBundleIdentifier":"com.jbjf.cinder27"},
+  "storeInfo" : {"deviceIdentifierForVendor":"F4C7390B-AE34-424E-9002-83A1676452C4","thirdParty":true},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.jbjf.cinder27",
+  "crashReporterKey" : "REDACTED",
+  "usbInfo" : [{"idVendor":1452,"bDeviceClass":0,"idProduct":33029,"bDeviceProtocol":0,"bDeviceSubClass":0},{"idProduct":33032,"bDeviceClass":0,"bDeviceSubClass":0,"bDeviceProtocol":0,"idVendor":1452}],
+  "developerMode" : 1,
+  "codeSigningID" : "Cinder27",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570425357,
+  "codeSigningValidationCategory" : 1,
+  "codeSigningTrustLevel" : 5,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"FgEQ+KjjANEVARD4HACA0hoAgNKzgwLRGf7n0qiDANEYARD4FhMciw==","atPC":"3w4AuahDANEIAVD4CCVA+Z8DCOsiAgBUCACA0qlDANEsAVD4iilA+Q=="},
+  "bootSessionUUID" : "479A5141-2919-4084-A53E-BD6A8D30760F",
+  "vmRegionInfo" : "0xffff80000000001c is not in any region.  Bytes after previous region: 18446602855184859165  \n      REGION TYPE                   START - END        [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      commpage (reserved)       1000000000-7000000000  [384.0G] ---\/--- SM=NUL  reserved VM address space (unallocated)\n--->  \n      UNUSED SPACE AT END",
+  "exception" : {"codes":"0x0000000000000001, 0x3ff000000000001c","rawCodes":[1,4607182418800017436],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x3ff000000000001c"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":749},
+  "vmregioninfo" : "0xffff80000000001c is not in any region.  Bytes after previous region: 18446602855184859165  \n      REGION TYPE                   START - END        [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      commpage (reserved)       1000000000-7000000000  [384.0G] ---\/--- SM=NUL  reserved VM address space (unallocated)\n--->  \n      UNUSED SPACE AT END",
+  "faultingThread" : 2,
+  "threads" : [{"id":15588,"threadState":{"x":[{"value":6128697472},{"value":0},{"value":6128693920},{"value":0},{"value":6128692368},{"value":6128692288},{"value":6128693920},{"value":18446744072367376383},{"value":6472959224,"symbolLocation":0,"symbol":"std::__1::__function::__func<getSuperclassMetadata::$_1, swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>::destroy()"},{"value":16694882636840173630},{"value":80},{"value":2147483728},{"value":0},{"value":1},{"value":0},{"value":1760826200},{"value":7986852472368121392},{"value":8816922176613282368},{"value":0},{"value":257},{"value":6597565378,"symbolLocation":0,"symbol":"symbolic _____ 7SwiftUI14AnyHashableBox33_12EE2013F9611424839A13CDF1FE08D2LLC"},{"value":5},{"value":6128697336},{"value":6128697504},{"value":5834976273340596352},{"value":0},{"value":1},{"value":46581121288},{"value":1}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6472866140},"cpsr":{"value":1610614784},"fp":{"value":6128697776},"sp":{"value":6128696912},"esr":{"value":2449473607,"description":"(Data Abort) byte write Translation fault"},"pc":{"value":6472959224},"far":{"value":0}},"queue":"com.apple.main-thread","frames":[{"imageOffset":484600,"symbol":"std::__1::__function::__func<getSuperclassMetadata::$_1, swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>::destroy()","symbolLocation":0,"imageIndex":6},{"imageOffset":391516,"symbol":"_swift_initClassMetadataImpl(swift::TargetClassMetadata<swift::InProcess, swift::TargetAnyClassMetadataObjCInterop<swift::InProcess>>*, swift::ClassLayoutFlags, unsigned long, swift::TargetTypeLayout<swift::InProcess> const* const*, unsigned long*, bool)","symbolLocation":13860,"imageIndex":6},{"imageOffset":833152,"symbol":"<deduplicated_symbol>","symbolLocation":112,"imageIndex":7},{"imageOffset":19136,"symbol":"std::__1::pair<swift::GenericCacheEntry*, swift::MetadataResponse> swift::LockingConcurrentMap<swift::GenericCacheEntry, swift::LockingConcurrentMapStorage<swift::GenericCacheEntry, (unsigned short)14>>::getOrInsert<swift::MetadataCacheKey, swift::MetadataRequest&, swift::TargetTypeContextDescriptor<swift::InProcess> const*&, void const* const*&>(swift::MetadataCacheKey, swift::MetadataRequest&, swift::TargetTypeContextDescriptor<swift::InProcess> const*&, void const* const*&)","symbolLocation":2668,"imageIndex":6},{"imageOffset":11900,"symbol":"swift_getGenericMetadata","symbolLocation":620,"imageIndex":6},{"imageOffset":16096,"symbol":"__swift_instantiateGenericMetadata","symbolLocation":36,"imageIndex":7},{"imageOffset":271976,"symbol":"AnyHashable2.init<A>(_:)","symbolLocation":36,"imageIndex":7},{"imageOffset":271768,"symbol":"_ViewList_ID.bind<A>(explicitID:owner:isUnary:reuseID:)","symbolLocation":208,"imageIndex":7},{"imageOffset":620584,"symbol":"ForEachState.Transform.bindID(_:)","symbolLocation":196,"imageIndex":7},{"imageOffset":607512,"symbol":"ForEachState.Transform.apply(sublist:)","symbolLocation":60,"imageIndex":7},{"imageOffset":609092,"symbol":"protocol witness for _ViewList_SublistTransform_Item.apply(sublist:) in conformance ForEachState<A, B, C>.Transform","symbolLocation":88,"imageIndex":7},{"imageOffset":271500,"symbol":"_ViewList_TemporarySublistTransform.apply(sublist:)","symbolLocation":280,"imageIndex":7},{"imageOffset":292336,"symbol":"_ViewList_Node.applySublists(from:style:transform:to:)","symbolLocation":436,"imageIndex":7},{"imageOffset":294224,"symbol":"partial apply for closure #1 in _ViewList_Node.applySublists(from:style:transform:to:)","symbolLocation":72,"imageIndex":7},{"imageOffset":270052,"symbol":"BaseViewList.applyNodes(from:style:list:transform:to:)","symbolLocation":316,"imageIndex":7},{"imageOffset":573344,"symbol":"ModifiedViewList.applyNodes(from:style:list:transform:to:)","symbolLocation":668,"imageIndex":7},{"imageOffset":612112,"symbol":"closure #1 in ForEachState.applyNodes(from:style:list:transform:to:)","symbolLocation":2716,"imageIndex":7},{"imageOffset":291380,"symbol":"ForEachState.forEachItem(from:style:do:)","symbolLocation":1804,"imageIndex":7},{"imageOffset":588248,"symbol":"specialized ForEachList.applyNodes(from:style:list:transform:to:)","symbolLocation":84,"imageIndex":7},{"imageOffset":587824,"symbol":"protocol witness for ViewList.applyNodes(from:style:list:transform:to:) in conformance ForEachList<A, B, C>","symbolLocation":72,"imageIndex":7},{"imageOffset":269656,"symbol":"DynamicViewList.WrappedList.applyNodes(from:style:list:transform:to:)","symbolLocation":572,"imageIndex":7},{"imageOffset":292244,"symbol":"_ViewList_Node.applySublists(from:style:transform:to:)","symbolLocation":344,"imageIndex":7},{"imageOffset":294224,"symbol":"partial apply for closure #1 in _ViewList_Node.applySublists(from:style:transform:to:)","symbolLocation":72,"imageIndex":7},{"imageOffset":574592,"symbol":"protocol witness for ViewList.applyNodes(from:style:list:transform:to:) in conformance _ViewList_Group","symbolLocation":108,"imageIndex":7},{"imageOffset":293740,"symbol":"ViewList.applySublists(from:list:to:)","symbolLocation":104,"imageIndex":7},{"imageOffset":293284,"symbol":"specialized DynamicContainerInfo.updateItems(disableTransitions:dirtyFlags:hasDepth:)","symbolLocation":300,"imageIndex":7},{"imageOffset":294696,"symbol":"specialized DynamicContainerInfo.updateValue()","symbolLocation":424,"imageIndex":7},{"imageOffset":293780,"symbol":"specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:)","symbolLocation":24,"imageIndex":7},{"imageOffset":43352,"symbol":"AG::Graph::UpdateStack::update()","symbolLocation":568,"imageIndex":8},{"imageOffset":45668,"symbol":"AG::Subgraph::update(unsigned int)","symbolLocation":616,"imageIndex":8},{"imageOffset":76112,"symbol":"GraphHost.flushTransactions()","symbolLocation":844,"imageIndex":7},{"imageOffset":199468,"symbol":"<deduplicated_symbol>","symbolLocation":24,"imageIndex":9},{"imageOffset":194048,"symbol":"partial apply for closure #1 in ViewGraphRootValueUpdater.updateGraph<A>(body:)","symbolLocation":28,"imageIndex":7},{"imageOffset":158044,"symbol":"ViewGraphRootValueUpdater._updateViewGraph<A>(body:)","symbolLocation":244,"imageIndex":7},{"imageOffset":193412,"symbol":"ViewGraphRootValueUpdater.updateGraph<A>(body:)","symbolLocation":180,"imageIndex":7},{"imageOffset":199420,"symbol":"closure #1 in closure #1 in _UIHostingView.beginTransaction()","symbolLocation":168,"imageIndex":9},{"imageOffset":201028,"imageIndex":10},{"imageOffset":1969340,"imageIndex":10},{"imageOffset":197516,"imageIndex":10},{"imageOffset":95148,"symbol":"UpdateGroup.dispatchImmediately<A>(reason:_:)","symbolLocation":236,"imageIndex":7},{"imageOffset":1486564,"symbol":"static ViewGraphHostUpdate.dispatchImmediately<A>(_:)","symbolLocation":88,"imageIndex":7},{"imageOffset":516424,"imageIndex":10},{"imageOffset":518788,"imageIndex":10},{"imageOffset":433032,"symbol":"_UIUpdateSequenceRunNext","symbolLocation":128,"imageIndex":10},{"imageOffset":432424,"symbol":"schedulerStepScheduledMainSectionContinue","symbolLocation":48,"imageIndex":10},{"imageOffset":3008,"symbol":"UC::DriverCore::continueProcessing()","symbolLocation":84,"imageIndex":11},{"imageOffset":367648,"symbol":"__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__","symbolLocation":28,"imageIndex":12},{"imageOffset":367508,"symbol":"__CFRunLoopDoSource0","symbolLocation":192,"imageIndex":12},{"imageOffset":242280,"symbol":"__CFRunLoopDoSources0","symbolLocation":316,"imageIndex":12},{"imageOffset":238468,"symbol":"__CFRunLoopRun","symbolLocation":416,"imageIndex":12},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":12},{"imageOffset":3876,"symbol":"GSEventRunModal","symbolLocation":120,"imageIndex":13},{"imageOffset":762316,"symbol":"UIApplicationMain","symbolLocation":336,"imageIndex":10},{"imageOffset":295940,"symbol":"closure #1 in KitRendererCommon(_:)","symbolLocation":168,"imageIndex":9},{"imageOffset":269136,"symbol":"runApp<A>(_:)","symbolLocation":136,"imageIndex":9},{"imageOffset":268816,"symbol":"static App.main()","symbolLocation":172,"imageIndex":9},{"imageOffset":1284664,"symbol":"main","symbolLocation":36,"imageIndex":1},{"imageOffset":21944,"symbol":"start","symbolLocation":6616,"imageIndex":14}]},{"id":15590,"frames":[],"threadState":{"x":[{"value":6129266688},{"value":3843},{"value":6128730112},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6129266688},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6447933704},"far":{"value":0}}},{"triggered":true,"id":15591,"threadState":{"x":[{"value":0},{"value":4607182418800017408},{"value":18442240474082181120},{"value":9214364837600034816},{"value":6129835904},{"value":6129835600},{"value":4607182418800017408},{"value":0},{"value":6129836512},{"value":16694882636840173630},{"value":136},{"value":2168},{"value":1},{"value":16},{"value":46595154288},{"value":0},{"value":11861683168,"symbolLocation":0,"symbol":"pow"},{"value":2519},{"value":0},{"value":6129836384},{"value":46593821200},{"value":6129835248},{"value":4607182418800017424},{"value":6129835104},{"value":4607182418800017408},{"value":4607182418800017408},{"value":3},{"value":1},{"value":1}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6506891640},"cpsr":{"value":2147483648},"fp":{"value":6129836544},"sp":{"value":6129835104},"esr":{"value":2449473604,"description":"(Data Abort) byte write Translation fault"},"pc":{"value":6506891492,"matchesCrashFrame":1},"far":{"value":4607182418800017436}},"queue":"com.apple.root.user-initiated-qos","frames":[{"imageOffset":1341668,"symbol":"cg_shading_type5_draw","symbolLocation":1856,"imageIndex":16},{"imageOffset":3153348,"symbol":"CGShadingDrawInContextDelegate","symbolLocation":72,"imageIndex":16},{"imageOffset":446096,"symbol":"ripc_DrawShading","symbolLocation":5156,"imageIndex":16},{"imageOffset":2820872,"symbol":"op_sh(CGPDFScanner*, void*)","symbolLocation":108,"imageIndex":16},{"imageOffset":803392,"symbol":"pdf_scanner_handle_xname","symbolLocation":120,"imageIndex":16},{"imageOffset":805368,"symbol":"CGPDFScannerScan","symbolLocation":528,"imageIndex":16},{"imageOffset":4917676,"symbol":"CG::PDFPageCore::draw(CGContext*, __CFDictionary const*)","symbolLocation":1380,"imageIndex":16},{"imageOffset":807940,"symbol":"CGContextDrawPDFPageWithOptions","symbolLocation":196,"imageIndex":16},{"imageOffset":807684,"symbol":"CGContextDrawPDFPage","symbolLocation":84,"imageIndex":16},{"imageOffset":1132696,"symbol":"static Runners.renderPDF(_:pixels:page:)","symbolLocation":300,"imageIndex":1},{"imageOffset":19676,"symbol":"closure #1 in variable initialization expression of static Catalog.coreGraphics","symbolLocation":276,"imageIndex":1},{"imageOffset":518128,"symbol":"closure #1 in LabEngine.run(_:)","symbolLocation":264,"imageIndex":1},{"imageOffset":399108,"symbol":"<deduplicated_symbol>","symbolLocation":36,"imageIndex":1},{"imageOffset":7372,"symbol":"_dispatch_call_block_and_release","symbolLocation":32,"imageIndex":17},{"imageOffset":114612,"symbol":"_dispatch_client_callout","symbolLocation":16,"imageIndex":17},{"imageOffset":84320,"symbol":"_dispatch_root_queue_drain","symbolLocation":488,"imageIndex":17},{"imageOffset":86244,"symbol":"_dispatch_worker_thread2","symbolLocation":196,"imageIndex":17},{"imageOffset":4604,"symbol":"_pthread_wqthread","symbolLocation":232,"imageIndex":18},{"imageOffset":2320,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":18}]},{"id":15592,"frames":[],"threadState":{"x":[{"value":6130413568},{"value":5123},{"value":6129876992},{"value":0},{"value":409602},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6130413568},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6447933704},"far":{"value":0}}},{"id":15593,"frames":[],"threadState":{"x":[{"value":6130987008},{"value":10499},{"value":6130450432},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6130987008},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6447933704},"far":{"value":0}}},{"id":15594,"frames":[],"threadState":{"x":[{"value":6131560448},{"value":13315},{"value":6131023872},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6131560448},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6447933704},"far":{"value":0}}},{"id":15595,"frames":[],"threadState":{"x":[{"value":6132133888},{"value":16643},{"value":6131597312},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6132133888},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6447933704},"far":{"value":0}}},{"id":15596,"frames":[],"threadState":{"x":[{"value":6132707328},{"value":14091},{"value":6132170752},{"value":0},{"value":409602},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6132707328},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6447933704},"far":{"value":0}}},{"id":15620,"name":"com.apple.SwiftUI.AsyncRenderer","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":189128884879360},{"value":0},{"value":189128884879360},{"value":2},{"value":4294967295},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":44035},{"value":0},{"value":0},{"value":18446744073709551569},{"value":8200992600},{"value":0},{"value":4294967295},{"value":2},{"value":189128884879360},{"value":0},{"value":189128884879360},{"value":21592279046},{"value":6133275960},{"value":8589934592},{"value":18446744073709550527},{"value":10471358464,"symbolLocation":0,"symbol":"_libkernel_string_functions"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":9528394504},"cpsr":{"value":0},"fp":{"value":6133275808},"sp":{"value":6133275728},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":9528380628},"far":{"value":0}},"frames":[{"imageOffset":3284,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":20},{"imageOffset":17160,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":20},{"imageOffset":16936,"symbol":"mach_msg_overwrite","symbolLocation":424,"imageIndex":20},{"imageOffset":16500,"symbol":"mach_msg","symbolLocation":24,"imageIndex":20},{"imageOffset":242796,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":136,"imageIndex":12},{"imageOffset":238648,"symbol":"__CFRunLoopRun","symbolLocation":596,"imageIndex":12},{"imageOffset":243700,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":344,"imageIndex":12},{"imageOffset":138664,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":21},{"imageOffset":2213076,"symbol":"-[NSRunLoop(NSRunLoop) run]","symbolLocation":64,"imageIndex":21},{"imageOffset":3157320,"symbol":"specialized static ViewGraphDisplayLink.asyncThread(arg:)","symbolLocation":864,"imageIndex":7},{"imageOffset":3157528,"symbol":"@objc static ViewGraphDisplayLink.asyncThread(arg:)","symbolLocation":72,"imageIndex":7},{"imageOffset":2223836,"symbol":"__NSThread__start__","symbolLocation":732,"imageIndex":21},{"imageOffset":16440,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":18},{"imageOffset":2332,"symbol":"thread_start","symbolLocation":8,"imageIndex":18}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4343054336,
+    "size" : 81920,
+    "uuid" : "111ee839-a168-342e-822a-dd6be006554a",
+    "path" : "\/usr\/lib\/SystemHook-vphone.dylib",
+    "name" : "SystemHook-vphone.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4338171904,
+    "size" : 1671168,
+    "uuid" : "2b436681-80be-3f4b-8ce8-0fca8261fcc2",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/4EA31A12-735F-40BE-8A4E-B2E9FC6E1490\/Cinder27.app\/Cinder27",
+    "name" : "Cinder27"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4343300096,
+    "size" : 49152,
+    "uuid" : "5dfffd58-16ef-3582-9684-a6baac2327c3",
+    "path" : "\/usr\/lib\/libsigninfix.dylib",
+    "name" : "libsigninfix.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4343775232,
+    "size" : 49152,
+    "uuid" : "12ccb676-ae58-392c-a7ef-896dc3d7f87a",
+    "path" : "\/usr\/lib\/libvphoneattitude.dylib",
+    "name" : "libvphoneattitude.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4343873536,
+    "size" : 98304,
+    "uuid" : "2bc4b815-d457-30f1-b383-98ccab5aa127",
+    "path" : "\/usr\/lib\/libcamfix.dylib",
+    "name" : "libcamfix.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4344119296,
+    "size" : 49152,
+    "uuid" : "ff574c5a-1c32-369c-8b7a-e4f6eff43026",
+    "path" : "\/System\/Cryptexes\/OS\/usr\/lib\/libobjc-trampolines.dylib",
+    "name" : "libobjc-trampolines.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6472474624,
+    "size" : 5982008,
+    "uuid" : "d65d98d2-5161-3fa0-9b03-7b7085a01dac",
+    "path" : "\/usr\/lib\/swift\/libswiftCore.dylib",
+    "name" : "libswiftCore.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6580879360,
+    "size" : 17647884,
+    "uuid" : "b3b15f84-d0fe-34bf-93c6-a9d22f4b750b",
+    "path" : "\/System\/Library\/Frameworks\/SwiftUICore.framework\/SwiftUICore",
+    "name" : "SwiftUICore"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6619090944,
+    "size" : 283888,
+    "uuid" : "df44fffe-425b-3cb0-961f-351b2fc3f738",
+    "path" : "\/System\/Library\/PrivateFrameworks\/AttributeGraph.framework\/AttributeGraph",
+    "name" : "AttributeGraph"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6619377664,
+    "size" : 19857652,
+    "uuid" : "1d2a8243-1e78-3e43-af2a-428becd7edd3",
+    "path" : "\/System\/Library\/Frameworks\/SwiftUI.framework\/SwiftUI",
+    "name" : "SwiftUI"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6518317056,
+    "size" : 33777976,
+    "uuid" : "aac84a00-13ab-3b06-b622-a4e676971eb8",
+    "path" : "\/System\/Library\/PrivateFrameworks\/UIKitCore.framework\/UIKitCore",
+    "name" : "UIKitCore"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 11592249344,
+    "size" : 7702,
+    "uuid" : "2fc1a9e2-8ade-3559-a13f-0dd8e4dc6e74",
+    "path" : "\/System\/Library\/PrivateFrameworks\/UpdateCycle.framework\/UpdateCycle",
+    "name" : "UpdateCycle"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6448721920,
+    "size" : 5121912,
+    "uuid" : "9426fc9a-b36c-3096-b836-d17d6744a75b",
+    "path" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/CoreFoundation",
+    "name" : "CoreFoundation"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 9308176384,
+    "size" : 32420,
+    "uuid" : "d0170165-a973-3dbb-86ea-8eb7d0ea9acb",
+    "path" : "\/System\/Library\/PrivateFrameworks\/GraphicsServices.framework\/GraphicsServices",
+    "name" : "GraphicsServices"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6447177728,
+    "size" : 751416,
+    "uuid" : "d3f59b02-ee07-371b-b091-3f150a078ed8",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6505549824,
+    "size" : 8099192,
+    "uuid" : "cf583d9c-9e49-3959-8c09-1e7141c57781",
+    "path" : "\/System\/Library\/Frameworks\/CoreGraphics.framework\/CoreGraphics",
+    "name" : "CoreGraphics"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7225675776,
+    "size" : 290072,
+    "uuid" : "8cdf4610-f6a5-39cb-94bf-687fe349a4be",
+    "path" : "\/usr\/lib\/system\/libdispatch.dylib",
+    "name" : "libdispatch.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6447931392,
+    "size" : 49736,
+    "uuid" : "694c772a-a9f8-3ac0-9417-7c304043a771",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 11861671936,
+    "size" : 252136,
+    "uuid" : "7694d3d2-e997-39e4-bce6-b960bfc35e92",
+    "path" : "\/usr\/lib\/system\/libsystem_m.dylib",
+    "name" : "libsystem_m.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 9528377344,
+    "size" : 250396,
+    "uuid" : "5a7dc6be-551b-3b29-a928-a4079a90d4d2",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6453846016,
+    "size" : 18047316,
+    "uuid" : "c041f1d0-5ef1-30a3-bf96-830976173b56",
+    "path" : "\/System\/Library\/Frameworks\/Foundation.framework\/Foundation",
+    "name" : "Foundation"
+  }
+],
+  "sharedCache" : {
+  "base" : 6442450944,
+  "size" : 6397394944,
+  "uuid" : "0094ee12-3b41-3892-a043-9459d9c749fe"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=2.1G resident=0K(0%) swapped_out_or_unallocated=2.1G(100%)\nWritable regions: Total=102.0M written=417K(0%) resident=417K(0%) swapped_out=0K(0%) unallocated=101.6M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nAccelerate Framework               128K        1 \nActivity Tracing                   256K        1 \nAttributeGraph Data               1024K        1 \nCG Raster Data                     128K        4 \nColorSync                           16K        1 \nCoreAnimation                     1536K       70 \nDeferred Reclaim                  64.0M        1 \nDyld Private Memory                188K        6 \nFoundation                          16K        1 \nGuard                             19.6G        3 \nMalloc                            29.3M       15 \nMalloc Guard Page                 3248K        4 \nOS Alloc Once                       32K        1 \nStack                             5360K        9 \nStack Guard                        144K        9 \nUntagged                           688K        4 \n__AUTH                            7336K      653 \n__AUTH_CONST                     100.4M     1023 \n__CTF                               824        1 \n__DATA                            42.0M     1031 \n__DATA_CONST                      34.5M     1076 \n__DATA_DIRTY                      15.1M      949 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       647.9M        7 \n__OBJC_RO                        130.5M        1 \n__OBJC_RW                         3363K        1 \n__TEXT                             1.5G     1108 \n__TPRO_CONST                       132K        4 \nmapped file                      150.1M       14 \npage table in kernel               417K        1 \nshared memory                       96K        4 \n===========                     =======  ======= \nTOTAL                             22.3G     6005 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.root.user-initiated-qos"
+  }
+},
+  "logWritingSignature" : "8887bff55354a3cb3de240c14b59265ead2f59be",
+  "bug_type" : "309",
+  "trmStatus" : 8192,
+  "sandboxProfileName" : "container",
+  "trialInfo" : {
+  "rollouts" : [
+
+  ],
+  "experiments" : [
+
+  ]
+}
+}
+

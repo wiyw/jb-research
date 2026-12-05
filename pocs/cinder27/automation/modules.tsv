@@ -1,0 +1,52 @@
+cg.shading	CVE-2026-112611	1	CoreGraphics · _cg_shading_type5_draw
+cg.shading.sweep	CVE-2026-112611	1	CoreGraphics · Type-5 shading
+cg.cmap	CVE-2026-112610	3	CoreGraphics · _cmap_convert
+iio.tiff.planar	CVE-2026-112633 / 112614	2	ImageIO · decodeStripPlanar
+iio.tiff.trunc	CVE-2026-112632	2	ImageIO · decodeStripChunky
+iio.apng.fctl	CVE-2026-112630	2	ImageIO · IIO_Reader_PNG::getImageCount
+iio.jpeg.marker	CVE-2026-112634	2	ImageIO · _JPEGFile::processData
+iio.jpeg.comment	CVE-2026-112571	2	ImageIO · ReadUserComment
+iio.jpeg.gps	CVE-2026-112629	2	ImageIO · GPSCopy::processData
+iio.dds.bc7	CVE-2026-112627	2	ImageIO · BCReadPlugin::initialize
+iio.ktx2	CVE-2026-112625	2	ImageIO · KTX2ReadPlugin
+arc.iso	CVE-2026-112522	1	libarchive · build_pathname_utf16be
+arc.iso.stress	CVE-2026-112522	1	libarchive · build_pathname_utf16be
+cm.rpu	CVE-2026-112688	2	CoreMedia · hevcbridgeParseVdrDmDataPayloadExMetadataBlocks
+cm.rpu.sweep	CVE-2026-112688	2	CoreMedia · DOVI RPU
+aud.lc3	CVE-2026-112638	2	AudioCodecs · ACLC3Decoder::AppendInputData
+aud.hoa	CVE-2026-112546	2	AudioCodecs · APACHOADecoder::Initialize
+aud.haptic	CVE-2026-113907	2	AudioToolbox · AVHapticServerInstance
+font.cff	CVE-2026-112683	2	
+mdl.usda	CVE-2026-112485	2	Model I/O · libusd_ms
+iio.appx	CVE-2026-112627 / 112561	1	ImageIO · _APPx::writeToStream
+iio.tiff.direntry	CVE-2026-112488	2	ImageIO · TIFFReadDirEntry*Array
+iio.pdf.raster	CVE-2026-112633	2	ImageIO · PDFReadPlugin::decodeImageData
+iio.pvr	CVE-2026-112625	3	ImageIO · PVRReadPlugin::initialize
+arc.cab	CVE-2026-112522	2	libarchive · lzx_decode_blocks
+arc.rr	—	3	libarchive · RockRidge CL/PL
+aud.immersive	CVE-2026-113907	2	AudioToolbox · ImmersiveRendererDataMarshaller::Deserialize
+aud.drc	CVE-2026-113912 / 86972	2	AudioCodecs · mpddrc::UniDrcSelection
+vid.avc	CVE-2026-112416	2	
+vid.hevc	CVE-2026-112415	2	
+font.gdef	CVE-2026-112656	2	CoreText · GetLigatureCaretPositionsForGlyph
+cal.unzip	CVE-2026-112619	3	CalendarFoundation · _UnzipArchiveWithLimits
+cm.fdleak	CVE-2026-112706	1	CoreMedia · mediaplaybackd.bytestream.xpc
+cm.fdleak.boundary	CVE-2026-112706	2	CoreMedia · mediaplaybackd.bytestream.xpc
+kern.ipc	CVE-2026-112507 / 112476	2	
+kern.decmpfs	CVE-2026-113910	2	XNU · AppleFSCompressionTypeZlib
+kern.baseline	—	3	XNU · mach_port
+probe.hid	CVE-2026-112515	2	
+probe.ane	CVE-2026-112696 / 84494	2	AppleH16ANEInterface
+probe.privset	—	3	
+kext.gpt	CVE-2026-112554	2	IOStorageFamily
+kext.iohid	CVE-2026-65385	3	IOKit.framework · IOHIDEventAppendEvent
+sb.stash	CVE-2026-112646	3	SpringBoard · SBHomeScreenService
+sbx.toctou		1	libsystem_sandbox · sandbox_extension_issue_file
+tool.ipa	—	1	IPASurgeon · MachO · ZipWriter
+tool.zip	—	1	ZipWriter + libarchive
+tool.macho	—	1	MachO · MachOInspector
+tool.hex	—	1	HexTool
+tool.container	—	1	Container · ensureAll / probe / repair / normalize
+tool.backup	—	1	BackupPane · ZipWriter · libarchive
+tool.paths	—	1	Probe · FileManager
+cs.icc	CVE-2026-86988	2	ColorSync
