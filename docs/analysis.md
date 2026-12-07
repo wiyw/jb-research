@@ -58,5 +58,5 @@ The diff covers:
 
 The IPSWs themselves are not tracked; regenerate the reports with the command
 above if you need a different build pair or additional `ipsw diff` options
-(for example `--ent`, `--starts`, or `--strs`). The `analysis/` tree is also
-gitignored, so it stays local to each machine.
+(for example `--ent`, `--starts`, or `--strs`). The `analysis/` tree contains
+text-only reports and is tracked.

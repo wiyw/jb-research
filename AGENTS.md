@@ -1,12 +1,12 @@
 # AGENTS.md
 
 ## Scope
-- Research/tooling repo for `iPhone17,3` iOS 27.0.1 (`24A446`) vs 27.2 (`24B119`): scripts, docs, firmware checksums, and a local-only analysis workflow. No build, test, lint, or CI.
+- Research/tooling repo for `iPhone17,3` iOS 27.0.1 (`24A446`) vs 27.2 (`24B119`): scripts, docs, firmware checksums, diff reports, and a local analysis workflow. No build, test, lint, or CI.
 
 ## What is (and is not) tracked
-- Tracked: `README.md`, `docs/`, `scripts/`, `pocs/`, `27.{0.1,2}/checksums.txt.sha1`, `LICENSE`, `.gitignore`, `AGENTS.md`.
+- Tracked: `README.md`, `docs/`, `scripts/`, `pocs/`, `analysis/` (`ipsw diff` text reports), `27.{0.1,2}/checksums.txt.sha1`, `LICENSE`, `.gitignore`, `AGENTS.md`.
 - `pocs/cinder27/` is third-party PoC source (no upstream license; see `pocs/README.md` and `pocs/cinder27/PROVENANCE.md`). Do not compile or run it on a device you do not own.
-- NOT tracked (gitignored, never commit): `27.*/data/` (IPSWs + dyld caches), `27.*/extracted_dylibs/` (Apple Mach-O binaries), `27.*/decompiled/` (Cutter/rz-ghidra C), `analysis/` (`ipsw diff` reports). These are Apple firmware or derived code and must stay local to avoid redistribution/DMCA issues.
+- NOT tracked (gitignored, never commit): `27.*/data/` (IPSWs + dyld caches), `27.*/extracted_dylibs/` (Apple Mach-O binaries), `27.*/decompiled/` (Cutter/rz-ghidra C). These are Apple firmware or derived code and must stay local to avoid redistribution/DMCA issues. `analysis/` is text-only `ipsw diff` output and is tracked.
 - A clone intentionally contains no binaries or decompiled code. `scripts/bootstrap.sh` recreates them.
 
 ## Source of truth
@@ -34,5 +34,5 @@ Underlying commands:
 - `pdg @@F` decompiles every analyzed function in one rizin session; use `-f` for a single function on large libraries.
 - `ipsw class-dump` must target the shared cache + image path; class-dumping a standalone extracted Mach-O can fail with `no file data at address`.
 - Extracted dylibs keep their shared-cache addresses.
-- `.gitignore` intentionally ignores `analysis/`, `27.*/extracted_dylibs`, `27.*/decompiled`, `27.*/data`, `tmp/`, `vphone/`, `.DS_Store`, and legacy `ghidra.*`. Do not change these to track artifacts.
+- `.gitignore` intentionally ignores `27.*/extracted_dylibs`, `27.*/decompiled`, `27.*/data`, `tmp/`, `vphone/`, `.DS_Store`, and legacy `ghidra.*`. `analysis/` is tracked; do not add binaries or decompiled C to it.
 - Older notes may reference Ghidra; the current workflow is Cutter/rizin (`docs/cutter.md`). Ghidra projects are local/legacy only.

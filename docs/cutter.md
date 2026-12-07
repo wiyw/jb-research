@@ -113,4 +113,4 @@ scripts/cutter-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
 - Generated C is pseudocode with reconstructed types (`undefined`,
   `undefined4`, placeholder structs). It is meant to be read and searched, not
   compiled.
-- The `decompiled/` and `analysis/` trees are local-only and gitignored.
+- The `decompiled/` tree is local-only and gitignored; `analysis/` reports are tracked.
