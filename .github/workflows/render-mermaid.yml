@@ -1,0 +1,57 @@
+name: render-mermaid
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - docs/architecture.mmd
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Mermaid CLI
+        run: npm install --global @mermaid-js/mermaid-cli
+
+      - name: Sync Mermaid source from README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          section = readme.split("## How it fits together", 1)[1]
+          start = section.index("```mermaid") + len("```mermaid")
+          end = section.index("```", start)
+          block = section[start:end].strip() + "\n"
+          Path("docs/architecture.mmd").write_text(block, encoding="utf-8")
+          PY
+
+      - name: Render light and dark SVGs
+        run: |
+          printf '%s\n' '{"args":["--no-sandbox","--disable-setuid-sandbox"]}' > /tmp/puppeteer.json
+          mmdc -i docs/architecture.mmd -o docs/architecture.svg -t default -b transparent -p /tmp/puppeteer.json
+          mmdc -i docs/architecture.mmd -o docs/architecture-dark.svg -t dark -b transparent -p /tmp/puppeteer.json
+
+      - name: Commit rendered diagrams
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/architecture.mmd docs/architecture.svg docs/architecture-dark.svg
+          if git diff --cached --quiet; then
+            echo "No diagram changes"
+          else
+            git commit -m "Update rendered architecture diagrams [skip ci]"
+            git push
+          fi

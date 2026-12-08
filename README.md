@@ -98,6 +98,16 @@ flowchart TD
     dylibs --> diff
 ```
 
+<details>
+<summary>📱 View static diagram (for GitHub Mobile app)</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
+  <img src="docs/architecture.svg" alt="Architecture diagram for jb-research">
+</picture>
+
+</details>
+
 ## What it produces
 
 The generated diff report summarizes the two releases like this:
