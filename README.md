@@ -203,6 +203,9 @@ These are this repository's own AGPL-3.0 code, not Cinder27 material:
 - [spec revoke race probe](pocs/local/spec-revoke-race/README.md): races pty
   ioctls against repeated `revoke()` calls. A 30-second VM run completed without
   a panic.
+- [HEVC parameter-set count probe](pocs/local/hevc-paramset-probe/README.md):
+  confirms 18,432 duplicated parameter sets are accepted and a decompression
+  session is created on 27.0.1, with no crash.
 
 ## Reverse engineering with Zword
 
