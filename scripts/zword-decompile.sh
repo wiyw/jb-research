@@ -193,9 +193,11 @@ if [ "${#TARGETS[@]}" -gt 0 ]; then
       args+=(--kext "$KEXT")
     fi
     if [ -n "$OUT" ]; then
-      printf '// %s\n' "$fn" >>"$OUT"
-      "$ZWORD" "${args[@]}" >>"$OUT"
-      printf '\n' >>"$OUT"
+      {
+        printf '// %s\n' "$fn"
+        "$ZWORD" "${args[@]}"
+        printf '\n'
+      } >>"$OUT"
     else
       "$ZWORD" "${args[@]}"
     fi

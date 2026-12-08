@@ -1,0 +1,26 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install shellcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+      - name: Shellcheck scripts
+        run: git ls-files -z 'scripts/*.sh' | xargs -0 shellcheck -e SC1091
+      - name: Validate JSON
+        run: |
+          python3 -m json.tool public-cves.json >/dev/null
+          python3 -m json.tool pocs/automation/external-pocs.json >/dev/null
+      - name: Check relative links
+        run: python3 scripts/check-links.py README.md docs/*.md

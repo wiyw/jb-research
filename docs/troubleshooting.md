@@ -1,24 +1,6 @@
 # Troubleshooting
 
-## Firmware download and checksums
-
-**`shasum: ... No such file or directory`**
-
-The checksum file lists only the IPSW basename, so run it from the directory
-that contains the IPSW:
-
-```sh
-(cd 27.0.1/data && shasum -a 1 -c ../checksums.txt.sha1)
-```
-
-**Checksum mismatch**
-
-Re-download with the build pinned. Do not use `--latest`, which can move to a
-different build:
-
-```sh
-ipsw download ipsw --device iPhone17,3 --build 24A446 --confirm --output 27.0.1/data
-```
+## Firmware download
 
 **`ipsw download` picks the wrong device/build**
 

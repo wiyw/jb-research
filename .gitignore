@@ -55,9 +55,9 @@ dkms.conf
 # debug information files
 *.dwo
 
-# ipsw files
-27.0.1/data
-27.2/data
+# Local firmware work trees (IPSWs, caches, extracted dylibs, decompiled output)
+27.0.1/
+27.2/
 
 # Cinder27 build outputs (regenerate with pocs/scripts/build-device.sh)
 pocs/build/
@@ -67,10 +67,7 @@ pocs/seeds/
 # Local-only reverse-engineering artifacts.
 # These contain Apple binaries or code derived from them and are never
 # committed. Regenerate them with scripts/bootstrap.sh.
-27.0.1/extracted_dylibs
-27.2/extracted_dylibs
-27.0.1/decompiled
-27.2/decompiled
+analysis/
 tmp/
 vphone/
 

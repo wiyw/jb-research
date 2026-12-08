@@ -3,6 +3,9 @@
 set -euo pipefail
 source "$(dirname "$0")/lib/common.sh"
 
+if [ -f "$REPO_ROOT/versions.env" ]; then
+  . "$REPO_ROOT/versions.env"
+fi
 CINDER27_URL="${CINDER27_URL:-https://git.jbjflab.top/admin/cinder27.git}"
 CINDER27_COMMIT="${CINDER27_COMMIT:-}"
 POCS_ROOT="${POCS_ROOT:-$REPO_ROOT/pocs}"

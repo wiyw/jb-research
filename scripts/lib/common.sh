@@ -91,7 +91,7 @@ resolve_rizin() {
     log "Preparing a runnable copy of Cutter's bundled rizin"
     cp "$res/bin/rizin" "$RIZIN"
     chmod u+w "$RIZIN"
-    install_name_tool -delete_rpath '$ORIGIN/../lib' "$RIZIN" 2>/dev/null || true
+    install_name_tool -delete_rpath "\$ORIGIN/../lib" "$RIZIN" 2>/dev/null || true
     install_name_tool -add_rpath "$res/lib" "$RIZIN" 2>/dev/null
     codesign --force --sign - "$RIZIN" >/dev/null 2>&1 \
       || warn "ad-hoc codesign failed; the rizin copy may not launch"

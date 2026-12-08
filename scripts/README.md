@@ -23,8 +23,8 @@ binaries or derived code.
 ## One-shot setup
 
 ```sh
-scripts/setup.sh                 # host tools, Rust/Zword, MCP registration
-scripts/bootstrap.sh              # download + verify + extract + diff
+scripts/setup.sh                 # full prep: tools, firmware, PoCs, dylibs
+scripts/bootstrap.sh              # firmware only (download + verify + extract + diff)
 scripts/bootstrap.sh --decompile  # also export every dylib with Zword
 ```
 
@@ -36,10 +36,12 @@ scripts/extract-dylibs.sh        # pull CoreGraphics, ImageIO, ... from the cach
 scripts/fetch-pocs.sh           # clone Cinder27 into gitignored pocs/ paths
 scripts/regenerate-analysis.sh   # ipsw diff -> analysis/
 scripts/decompile-all.sh         # Zword sweep-export -> 27.x/decompiled/*.tsv
+scripts/check.sh                 # shell/Python/JSON/link/layout checks
 ```
 
 `fetch-firmware.sh` is idempotent: existing IPSWs and caches are reused after
-the checksum check.
+the checksum check. The same entry points are available through `make`:
+`make setup`, `make fetch`, `make firmware`, `make decompile`, and `make check`.
 
 ## Decompiling one binary or function
 
@@ -91,7 +93,7 @@ cache with `ipsw extract --dyld --dyld-arch arm64e` first and then requires
 - otherwise -> `.zword/` at the repository root
 
 These stores are gitignored. Set `ZWORD=/path/to/zword` to override the CLI
-binary.
+binary. Pinned Zword and Cinder27 revisions live in `versions.env`.
 
 ## Optional Cutter GUI
 

@@ -3,6 +3,25 @@ set -eu
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export PATH="$HOME/.cargo/bin:$PATH"
+if [ -f "$REPO_ROOT/versions.env" ]; then
+  . "$REPO_ROOT/versions.env"
+fi
+
+SKIP_FIRMWARE=0
+SKIP_ANALYSIS=0
+FETCH_POCS=1
+for arg in "$@"; do
+  case "$arg" in
+    --no-firmware) SKIP_FIRMWARE=1 ;;
+    --no-analysis) SKIP_ANALYSIS=1 ;;
+    --no-pocs)     FETCH_POCS=0 ;;
+    -h|--help)
+      echo "Usage: scripts/setup.sh [--no-firmware] [--no-analysis] [--no-pocs]"
+      exit 0
+      ;;
+    *) echo "unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
 
 echo "==> checking host platform"
 if [ "$(uname -s)" != "Darwin" ]; then
@@ -17,7 +36,7 @@ if ! xcode-select -p >/dev/null 2>&1; then
   echo "installing Xcode command line tools"
   xcode-select --install >/dev/null 2>&1 || true
 fi
-for i in 1 2 3 4 5; do
+for _ in 1 2 3 4 5; do
   xcode-select -p >/dev/null 2>&1 && break
   sleep 30
 done
@@ -53,9 +72,16 @@ if ! command -v zword >/dev/null 2>&1 || ! command -v zword-mcp >/dev/null 2>&1;
     exit 1
   fi
   echo "==> installing Zword"
-  cargo install --locked --force \
-    --git https://github.com/sai2fast/zword \
-    --bin zword --bin zword-mcp
+  if [ -n "${ZWORD_COMMIT:-}" ]; then
+    cargo install --locked --force \
+      --git https://github.com/sai2fast/zword \
+      --rev "$ZWORD_COMMIT" \
+      --bin zword --bin zword-mcp
+  else
+    cargo install --locked --force \
+      --git https://github.com/sai2fast/zword \
+      --bin zword --bin zword-mcp
+  fi
 fi
 
 echo "==> verifying tools"
@@ -74,12 +100,37 @@ echo "==> registering Zword MCP"
 zword-mcp setup --store "$REPO_ROOT/.zword" --import-root "$REPO_ROOT" || \
   echo "warning: zword-mcp setup did not finish; run it manually after fixing the client configuration"
 
-echo "==> vphone-cli steps (manual)"
+if [ "$FETCH_POCS" -eq 1 ]; then
+  echo "==> fetching Cinder27 PoCs"
+  "$REPO_ROOT/scripts/fetch-pocs.sh"
+fi
+
+echo "==> preparing firmware and dylibs"
+set --
+if [ "$SKIP_FIRMWARE" -eq 1 ]; then
+  set -- "$@" --no-firmware
+fi
+if [ "$SKIP_ANALYSIS" -eq 1 ]; then
+  set -- "$@" --no-analysis
+fi
+"$REPO_ROOT/scripts/bootstrap.sh" "$@"
+
+echo "==> next steps"
+echo "Decompile every dylib:     scripts/decompile-all.sh"
+echo "List a binary's functions: scripts/zword-decompile.sh <binary> --list"
+echo "Decompile one function:    scripts/zword-decompile.sh <binary> -f <function>"
+echo "Optional Cutter GUI:       brew install --cask cutter && scripts/open-cutter.sh <binary>"
+echo "Repository checks:         make check"
+echo "MCP server:               zword-mcp setup ran above; restart your client (for opencode use the printed zword entry or docs/zword.md)"
+echo ""
+echo "vphone-cli steps (manual):"
 echo "1. download https://github.com/Lakr233/vphone-cli/releases/latest"
 echo "2. unzip, move vphone-launchpad.app to /Applications"
 echo "3. open once, complete Host Setup, install helper"
 echo "4. ln -sf /Applications/vphone-launchpad.app/Contents/MacOS/vphone-launchpad-cli ~/.local/bin/"
 echo "5. vphone-launchpad-cli status"
 echo "6. vphone-launchpad-cli bundle install-release <version>"
+echo "7. vphone-launchpad-cli guest rpc <machine> bootstrap.install '{\"layout\":\"roothide\"}'"
+echo "8. In Irisin, add https://apt.owngoal.dev/ and install owngoal-bootstrap-vphone"
 
 echo "==> done"

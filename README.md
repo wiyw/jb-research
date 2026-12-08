@@ -10,9 +10,9 @@ version-to-version diff workflow for the iOS 27.0.1 and 27.2 release images.
 
 > **No proprietary code is hosted here.** The IPSWs, extracted Apple dylibs,
 > decompiled C, and generated diff reports are **not** committed. A clone
-> contains only scripts, documentation, and SHA-1 checksums; running
-> `scripts/bootstrap.sh` recreates every artifact locally. This keeps the
-> repository free of redistributed firmware and decompiled code.
+> contains only scripts and documentation; running `scripts/bootstrap.sh`
+> recreates every artifact locally. This keeps the repository free of
+> redistributed firmware and decompiled code.
 
 ## Firmware inputs
 
@@ -21,23 +21,27 @@ version-to-version diff workflow for the iOS 27.0.1 and 27.2 release images.
 | 27.0.1 | 24A446 | iPhone17,3 | `iPhone17,3_27.0.1_24A446_Restore.ipsw` |
 | 27.2 | 24B119 | iPhone17,3 | `iPhone17,3_27.2_24B119_Restore.ipsw` |
 
-SHA-1 checksums are recorded in the per-version `checksums.txt.sha1` files.
-The IPSWs and all extracted/decompiled output are excluded from version
-control and are regenerated locally.
+Both version directories are local-only and gitignored. The fetch script
+downloads the pinned builds and, if a local `checksums.txt.sha1` exists, verifies
+it; all extracted and decompiled output is regenerated locally.
 
 ## Quick start
 
+> **Prerequisites:** macOS 15+ on Apple Silicon. Budget at least **40 GB free**
+> (60 GB recommended): the two IPSWs are about 23 GB, and the extracted cache
+> trees bring each version directory to roughly 18-19 GB. At a typical US
+> connection speed of 170-320 Mbps, the IPSW download is roughly 10-18 minutes;
+> expect about **25-50 minutes** for `scripts/bootstrap.sh` including extraction
+> and diffing, and longer on slower links. `--decompile` adds several minutes per
+> large dylib.
+
 ```sh
-# Host tools, Rust/Zword if needed, and MCP registration. Prints the remaining
-# vphone-launchpad steps.
+# Installs tools, fetches IPSWs + Cinder27 PoCs, extracts dylibs, and prepares
+# the analysis. Prints any remaining manual steps.
 scripts/setup.sh
 
-# Download + verify the IPSWs, extract the dyld caches and dylibs, and rebuild
-# the version diff. Everything lands in gitignored paths.
-scripts/bootstrap.sh
-
 # Optional: export pseudocode for every extracted dylib with Zword.
-scripts/bootstrap.sh --decompile
+scripts/decompile-all.sh
 
 # Optional: Cutter GUI fallback.
 brew install --cask cutter
@@ -45,7 +49,40 @@ brew install --cask cutter
 
 Individual steps, and single-binary or single-function decompilation, are in
 [scripts/README.md](scripts/README.md) and [docs/zword.md](docs/zword.md).
-Cutter GUI usage is in [docs/cutter.md](docs/cutter.md).
+Cutter GUI usage is in [docs/cutter.md](docs/cutter.md); the device test flow is
+in [docs/testing.md](docs/testing.md).
+
+## What it produces
+
+The generated diff report summarizes the two releases like this:
+
+| Area | New | Removed | Updated |
+| :--- | --: | ------: | ------: |
+| filesystem | 78 | 18 | 2006 |
+| SystemOS | 0 | 2 | 15 |
+| AppOS | 0 | 0 | 11 |
+| ExclaveOS | 0 | 3 | 12 |
+
+The dyld shared cache grew from 4,695 to 4,770 images, 77 to 81 subcaches, and
+5 GB to 6 GB of shared region. See [docs/findings.md](docs/findings.md) for the
+curated summary.
+
+Zword writes exports under gitignored `27.x/decompiled/`. A single-function
+query prints C-like pseudocode; the shape is:
+
+```sh
+$ scripts/zword-decompile.sh 27.2/extracted_dylibs/ImageIO -f <function>
+// assumes: <calling convention and inferred arguments>
+<recovered return type> <function>(<arguments>) {
+    ...
+}
+```
+
+## Checks
+
+`make check` (or `scripts/check.sh`) validates shell syntax, shellcheck,
+Python compilation, JSON/JSONL, relative Markdown links, PoC layout, and
+English-only Markdown. The lint workflow runs on pushes and pull requests.
 
 If you already have the `data/` and `extracted_dylibs/` trees, skip the
 download:
@@ -57,22 +94,22 @@ scripts/bootstrap.sh --no-firmware --decompile
 ## Repository layout
 
 ```
-27.0.1/                       iOS 27.0.1 inputs and local work dirs
-   checksums.txt.sha1         IPSW checksum (tracked)
-   data/                     Downloaded IPSW and cache (ignored)
-   extracted_dylibs/         Mach-O arm64e dylibs (ignored)
-   decompiled/               Zword pseudocode exports (ignored)
+27.0.1/                       iOS 27.0.1 local work dir (ignored)
+   data/                     Downloaded IPSW and cache
+   extracted_dylibs/         Mach-O arm64e dylibs
+   decompiled/               Zword pseudocode exports
 27.2/                         iOS 27.2 (same layout)
-analysis/                     `ipsw diff` reports (tracked)
+analysis/                     `ipsw diff` reports (generated, ignored)
 docs/                         Setup, analysis, and assessment guides
 pocs/                         Cinder27 research layer (tracked)
   cves/                       CVE writeups; upstream sources fetched locally
 scripts/                      Local setup, extraction, and decompilation
 ```
 
-Nothing under `data/`, `extracted_dylibs/`, or `decompiled/` is tracked; those
-trees exist only after running the scripts. `analysis/` holds tracked text
-reports generated by `ipsw diff`.
+The `27.0.1/` and `27.2/` trees are gitignored, as is `analysis/`; nothing under
+`data/`, `extracted_dylibs/`, `decompiled/`, or `analysis/` is tracked. Those
+trees exist only after running the scripts. `analysis/` holds text reports
+generated by `ipsw diff` and is regenerated by `scripts/setup.sh`.
 
 ## Public PoCs
 
@@ -132,7 +169,9 @@ Then open the **Decompiler** pane. See [cutter.md](docs/cutter.md).
 
 `scripts/regenerate-analysis.sh` runs `ipsw diff` for the two releases into
 `analysis/27_0_1_24A446_vs_27_2_24B119/`, comparing the kernel, kexts, Mach-O
-images, and the dyld shared cache. The top-level report summarizes:
+images, and the dyld shared cache. The report is local-only and gitignored;
+`scripts/setup.sh`/`scripts/bootstrap.sh` regenerate it automatically. The
+top-level report summarizes:
 
 - Kernel version and build timestamps
 - New, removed, and updated kexts
@@ -152,7 +191,8 @@ Apple Silicon. Boot and serial logs are captured locally and are not tracked in
 this repository; they include iBoot load messages, kernel panic output, host
 security configuration, and the entitlements used for research guests.
 
-Host setup and VM creation: [vphone.md](docs/vphone.md).
+Host setup and VM creation: [vphone.md](docs/vphone.md). After boot, install the
+guest bootstrap and run the harness per [testing.md](docs/testing.md).
 
 ## Documentation
 
@@ -163,6 +203,7 @@ Host setup and VM creation: [vphone.md](docs/vphone.md).
 | [cutter.md](docs/cutter.md) | Optional Cutter GUI for visual inspection |
 | [binaries.md](docs/binaries.md) | Dylib inventory, UUIDs, checksums, and inspection commands |
 | [decompiled-sources.md](docs/decompiled-sources.md) | Structure of Zword exports and how to search them |
+| [testing.md](docs/testing.md) | End-to-end vphone harness build, sweep, summarization, and decompile flow |
 | [analysis.md](docs/analysis.md) | Generate and read the version diff reports |
 | [assessment.md](docs/assessment.md) | AppIntents binary diff and security assessment (27.0.1 to 27.2) |
 | [findings.md](docs/findings.md) | Curated 27.0.1 to 27.2 release diff highlights |
@@ -174,7 +215,7 @@ Host setup and VM creation: [vphone.md](docs/vphone.md).
 
 The original contents of this repository (scripts, documentation, analysis,
 and automation) are released under the GNU Affero General Public License v3.0.
-See `LICENSE`.
+See `LICENSE` and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Cinder27's PoC code and related upstream material under `pocs/` are third-party
 work and are **not** owned by this repository's author. They are not

@@ -2,9 +2,10 @@
 
 `scripts/setup.sh` installs the host toolchain (macOS + Apple Silicon, Xcode CLT,
 Homebrew, `ipsw`, `python@3`, `jq`, `git`), installs Rust/Zword when needed,
-registers the Zword MCP server, and prints the remaining vphone-launchpad steps.
-Cutter is optional for visual GUI inspection. It stops on a non-Apple Silicon
-host.
+registers the Zword MCP server, fetches the pinned firmware and Cinder27 PoCs,
+extracts the dylib set, prepares the analysis, and prints the remaining manual
+steps. Cutter is optional for visual GUI inspection. It stops on a non-Apple
+Silicon host.
 
 The virtual iPhone (`vphone`, repo `Lakr233/vphone-cli`) needs more than the
 tools above, and some of it is a human step:
@@ -31,6 +32,13 @@ tools above, and some of it is a human step:
 7. Start it: `vphone-launchpad-cli vm start <name>`, then wait with
    `vphone-launchpad-cli vm wait-ready <name>` (or use the Horizon `play` MCP
    server for the game side).
+8. Register the MCP server your agent uses: `zword-mcp setup`
+   (`scripts/setup.sh` runs this), then restart the client.
+9. Install the guest bootstrap:
+   `vphone-launchpad-cli guest rpc <name> bootstrap.install '{"layout":"roothide"}'`,
+   then check `vphone-launchpad-cli guest rpc <name> bootstrap.status`.
+10. Open Irisin in the guest, add the OwnGoal Packages repository
+    (`https://apt.owngoal.dev/`), and install `owngoal-bootstrap-vphone`.
 
 ## Guest-side automation
 

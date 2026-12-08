@@ -1,9 +1,9 @@
 # Firmware acquisition and extraction
 
 The IPSWs, extracted `data/` trees, dylibs, decompiled C, and diff reports are
-all excluded from git. A fresh clone contains only scripts, documentation, and
-checksums. Use [`ipsw`](https://blacktop.github.io/ipsw) (blacktop) to download
-and extract everything again, or run `scripts/bootstrap.sh`.
+all excluded from git. A fresh clone contains only scripts and documentation.
+Use [`ipsw`](https://blacktop.github.io/ipsw) (blacktop) to download and extract
+everything again, or run `scripts/bootstrap.sh`.
 
 ## Install the tooling
 
@@ -24,12 +24,9 @@ ipsw download ipsw --device iPhone17,3 --build 24B119 --confirm --output 27.2/da
 `--version 27.0.1` / `--version 27.2` also works, but `--build` selects the
 exact image recorded in this repo.
 
-Verify each download against the committed checksum:
-
-```sh
-(cd 27.0.1/data && shasum -a 1 -c ../checksums.txt.sha1)
-(cd 27.2/data && shasum -a 1 -c ../checksums.txt.sha1)
-```
+The version work trees are local-only. If you keep your own
+`checksums.txt.sha1` in a version directory, `scripts/fetch-firmware.sh`
+verifies it; otherwise the script downloads the pinned build.
 
 ## Extract the dyld shared cache
 

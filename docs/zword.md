@@ -12,7 +12,8 @@ Cutter is optional and used only for visual GUI inspection
 
 Rust 1.98 or newer is required. Keep `~/.cargo/bin` on `PATH`.
 `scripts/setup.sh` prepares Rust/Zword and registers the MCP server on a new
-macOS host. To do it manually:
+macOS host. `versions.env` pins the Zword and Cinder27 revisions used by
+`setup.sh` and `fetch-pocs.sh`. To do it manually:
 
 ```sh
 cargo install --locked --git https://github.com/sai2fast/zword \

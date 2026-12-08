@@ -9,7 +9,7 @@ source "$(dirname "$0")/lib/common.sh"
 
 need ipsw
 
-# version:build pairs pinned by 27.x/checksums.txt.sha1
+# version:build pairs used for the local firmware work trees
 VERSIONS=("27.0.1:24A446" "27.2:24B119")
 DEVICE="iPhone17,3"
 
@@ -30,8 +30,13 @@ for pair in "${VERSIONS[@]}"; do
         --confirm --output "$version/data" )
   fi
 
-  log "Verifying $version checksum"
-  ( cd "$data_dir" && shasum -a 1 -c ../checksums.txt.sha1 )
+  checksum_file="$REPO_ROOT/$version/checksums.txt.sha1"
+  if [ -f "$checksum_file" ]; then
+    log "Verifying $version checksum"
+    ( cd "$data_dir" && shasum -a 1 -c "$checksum_file" )
+  else
+    warn "No local checksum file for $version; skipping SHA-1 verification"
+  fi
 
   cache="$data_dir/${build}__${DEVICE}/dyld_shared_cache_arm64e"
   if [ -f "$cache" ]; then

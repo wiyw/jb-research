@@ -15,7 +15,8 @@ scripts/fetch-pocs.sh
 
 The fetch script clones <https://git.jbjflab.top/admin/cinder27.git> into
 `pocs/.cinder27-src` and restores the upstream files where the local harness and
-automation expect them. Pin a revision with `CINDER27_COMMIT=<sha>`.
+automation expect them. Pin a revision with `CINDER27_COMMIT=<sha>`; the default
+pin is in `../versions.env`.
 
 The tracked files in this directory are local additions: CVE and module
 writeups, `INDEX.md`, `automation/`, device logs, `README.md`, and
