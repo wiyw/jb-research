@@ -8,6 +8,17 @@ operations to MCP clients.
 Cutter is optional and used only for visual GUI inspection
 ([cutter.md](cutter.md)).
 
+```mermaid
+flowchart LR
+    input["Dylib / dyld cache / IPSW"] --> wrapper["scripts/zword-decompile.sh"]
+    wrapper --> cli["zword CLI"]
+    input --> mcp["zword-mcp"]
+    roots["--import-root<br/>27.0.1 + 27.2"] --> mcp
+    cli --> store[("27.x/.zword")]
+    mcp --> store
+    store --> answer["functions, xrefs, callers, pseudocode"]
+```
+
 ## Install
 
 Rust 1.98 or newer is required. Keep `~/.cargo/bin` on `PATH`.

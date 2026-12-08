@@ -70,7 +70,7 @@ if [ -n "$(find pocs -maxdepth 1 -name 'CVE-*' -print -quit)" ]; then
   report_fail "top-level CVE entries under pocs/"
 fi
 tmp_grep="$(mktemp "${TMPDIR:-/tmp}/jb-check.XXXXXX")"
-if git grep -n -F 'pocs/CVE-' -- ':!analysis' >"$tmp_grep" 2>/dev/null; then
+if git grep -n -F 'pocs/CVE-' -- '*.md' ':!analysis' >"$tmp_grep" 2>/dev/null; then
   cat "$tmp_grep" >&2
   report_fail "stale pocs/CVE- references"
 fi

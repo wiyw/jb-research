@@ -6,6 +6,24 @@ launchpad itself still needs its manual Host Setup; see
 
 Run everything from the repository root. Only test devices you own.
 
+```mermaid
+sequenceDiagram
+    participant Host as macOS host
+    participant LP as vphone-launchpad
+    participant Guest as iOS guest
+    participant Harness as Cinder27 harness
+    participant Logs as pocs/logs
+
+    Host->>Host: zword-mcp setup
+    Host->>LP: setup + Host Setup
+    Host->>Guest: vm start
+    Host->>Guest: bootstrap.install (roothide)
+    Guest->>Guest: Irisin + owngoal-bootstrap-vphone
+    Host->>Harness: build + install IPA
+    Harness->>Guest: autorun module
+    Guest-->>Logs: run JSONL + crash IPS
+```
+
 ## 1. Fetch sources and firmware
 
 ```sh

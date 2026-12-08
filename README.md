@@ -52,6 +52,52 @@ Individual steps, and single-binary or single-function decompilation, are in
 Cutter GUI usage is in [docs/cutter.md](docs/cutter.md); the device test flow is
 in [docs/testing.md](docs/testing.md).
 
+## How it fits together
+
+```mermaid
+flowchart TD
+    subgraph Host["Host setup"]
+        setup["scripts/setup.sh"]
+        tools["ipsw · Zword · jq · git"]
+        mcp["zword-mcp setup"]
+        setup --> tools
+        setup --> mcp
+    end
+
+    subgraph Firmware["Apple firmware (local only)"]
+        ipsw["27.x/data<br/>IPSWs + dyld caches"]
+        dylibs["27.x/extracted_dylibs"]
+        ipsw --> dylibs
+    end
+
+    subgraph PoCs["Cinder27 research layer"]
+        fetch["scripts/fetch-pocs.sh"]
+        upstream["pocs/ upstream tree<br/>(gitignored)"]
+        harness["vphone harness"]
+        sweep["device sweep"]
+        logs["pocs/logs + writeups"]
+        fetch --> upstream --> harness --> sweep --> logs
+    end
+
+    subgraph Analysis["Analysis"]
+        zword["Zword CLI / MCP"]
+        store[("27.x/.zword")]
+        exports["27.x/decompiled"]
+        cutter["Cutter GUI<br/>(optional)"]
+        diff["ipsw diff"]
+        report["analysis/<br/>(local)"]
+        zword --> store
+        zword --> exports
+        diff --> report
+    end
+
+    tools --> zword
+    mcp --> zword
+    dylibs --> zword
+    dylibs --> cutter
+    dylibs --> diff
+```
+
 ## What it produces
 
 The generated diff report summarizes the two releases like this:
