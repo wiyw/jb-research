@@ -5,9 +5,10 @@ Cinder27 advisory effort.
 
 ## What was done
 
-- Vendored the public Cinder27 PoC source (`pocs/`), added the iOS 27.2
-  advisory input (`public-cves.json`, 172 CVEs) and committed it
-  (`31c85d1`, 125 files, +29,948).
+- Imported the public Cinder27 PoC source for local analysis (`pocs/`; later
+  removed from version control), added the iOS 27.2 advisory input
+  (`public-cves.json`, 172 CVEs) and committed it (`31c85d1`, 125 files,
+  +29,948).
 - Upgraded the `test` VM to guest environment bundle `2.19.0`; reinstalled
   Cinder27 and enabled autorun (`launchd.setenv` RPC, `CINDER27_AUTOENTER`,
   `CINDER27_AUTORUN=<module>`, marker file; do not set `CINDER27_AUTORUN_EXIT`).

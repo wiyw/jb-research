@@ -5,8 +5,9 @@
 
 ## What is (and is not) tracked
 - Tracked: `README.md`, `docs/`, `scripts/`, `pocs/`, `analysis/` (`ipsw diff` text reports), `27.{0.1,2}/checksums.txt.sha1`, `LICENSE`, `.gitignore`, `AGENTS.md`.
-- `pocs/` contains third-party Cinder27 PoC source (no upstream license; see `pocs/README.md` and `pocs/PROVENANCE.md`). Do not compile or run it on a device you do not own.
+- `pocs/` contains the local Cinder27 research layer (writeups, `INDEX.md`, automation, logs). Upstream Cinder27 source is not redistributed; fetch it with `scripts/fetch-pocs.sh` (no upstream license; see `pocs/README.md` and `pocs/PROVENANCE.md`). Do not compile or run it on a device you do not own.
 - NOT tracked (gitignored, never commit): `27.*/data/` (IPSWs + dyld caches), `27.*/extracted_dylibs/` (Apple Mach-O binaries), `27.*/decompiled/` (Zword pseudocode exports), `27.*/.zword/` and `**/.zword/` (Zword stores). These are Apple firmware, derived code, or local analysis state and must stay local to avoid redistribution/DMCA issues. `analysis/` is text-only `ipsw diff` output and is tracked.
+- The fetched Cinder27 tree (`pocs/cves/CVE-*/*`, module folders, `Sources/`, `scripts/`, `Resources/`, `docs/`, `tools/`, `Info.plist`, `CINDER27-README.md`) is also gitignored and must never be committed; restore it with `scripts/fetch-pocs.sh`.
 - A clone intentionally contains no binaries or decompiled code. `scripts/bootstrap.sh` recreates them.
 
 ## Source of truth
@@ -16,6 +17,7 @@
 
 ## Commands (verified)
 - Local setup: `scripts/bootstrap.sh [--decompile] [--no-firmware] [--no-analysis]`
+- Fetch third-party PoC sources: `scripts/fetch-pocs.sh` (`CINDER27_COMMIT=<sha>` pins a revision)
 - Download/verify/extract: `scripts/fetch-firmware.sh` then `scripts/extract-dylibs.sh`
 - Diff: `scripts/regenerate-analysis.sh`
 - Whole-set decompile: `scripts/decompile-all.sh` (Zword)
@@ -43,5 +45,6 @@ Underlying commands:
 - If using the legacy Cutter headless path, its bundled rizin is hardened with a relative rpath. `scripts/lib/common.sh` caches a re-signed copy at `~/.cache/jb-research/cutter-rizin` with an absolute rpath and sets `RZ_LIB_PLUGINS` + `ghidra.sleighhome`.
 - `ipsw class-dump` must target the shared cache + image path; class-dumping a standalone extracted Mach-O can fail with `no file data at address`.
 - Extracted dylibs keep their shared-cache addresses.
-- `.gitignore` intentionally ignores `27.*/extracted_dylibs`, `27.*/decompiled`, `27.*/data`, `**/.zword/`, `tmp/`, `vphone/`, `.DS_Store`, and legacy `ghidra.*`. `analysis/` is tracked; do not add binaries or decompiled C to it.
+- `.gitignore` intentionally ignores `27.*/extracted_dylibs`, `27.*/decompiled`, `27.*/data`, `**/.zword/`, the fetched Cinder27 paths under `pocs/`, `tmp/`, `vphone/`, `.DS_Store`, and legacy `ghidra.*`. `analysis/` is tracked; do not add binaries or decompiled C to it.
+- Cinder27 has no upstream license. Do not relicense fetched upstream files; only local additions under `pocs/` are AGPL-3.0.
 - Older notes may reference Ghidra or a Cutter-first workflow; the current primary workflow is Zword (`docs/zword.md`), with Cutter only for visual inspection.

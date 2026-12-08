@@ -34,8 +34,6 @@
 *.i*86
 *.x86_64
 *.hex
-!pocs/tool.hex/
-!pocs/tool.hex/**
 
 # Analysis reports use .app/.appex bundle paths, so do not ignore *.app
 
@@ -90,3 +88,24 @@ __pycache__/
 .zword/
 **/.zword/
 *.zword
+
+# Third-party Cinder27 sources (fetch locally with scripts/fetch-pocs.sh)
+pocs/.cinder27-src/
+pocs/Sources/
+pocs/scripts/
+pocs/Resources/
+pocs/docs/
+pocs/tools/
+pocs/Info.plist
+pocs/CINDER27-README.md
+pocs/cves/CVE-*/
+pocs/arc.rr/
+pocs/kern.baseline/
+pocs/probe.privset/
+pocs/sbx.toctou/
+pocs/tool.backup/
+pocs/tool.container/
+pocs/tool.hex/
+pocs/tool.macho/
+pocs/tool.paths/
+pocs/tool.zip/

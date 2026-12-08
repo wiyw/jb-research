@@ -1,63 +1,72 @@
-# Public PoCs (third-party, flattened from Cinder27)
+# Public PoCs (third-party, fetched locally)
 
-This directory imports public proof-of-concept code so it can be studied and run
-against the local iOS 27.0.1 (`24A446`) test VM. Nothing here is written by this
-repository's authors unless a file says so.
+This directory keeps the local research layer for the public **Cinder27** lab
+(author `JBJF`, <https://jbjflab.top>) that targets iOS 27.0.1 `24A446`.
+Cinder27's PoC source is **not redistributed** in this repository.
 
 ## Source note
 
-The PoC code, device harness, automation, logs, seeds, tools, and upstream
-reference docs in this directory were imported from **Cinder27** and flattened
-from `pocs/cinder27/` into this directory on 2026-12-07; CVE sources and writeups
-now live under `pocs/cves/`. The per-CVE and per-module `*.md` writeups and
-`INDEX.md` are local to this repository. The upstream index is preserved as
-[CINDER27-README.md](CINDER27-README.md); the import record and hashes are in
-[PROVENANCE.md](PROVENANCE.md).
+Cinder27 declares no upstream license, so its source stays out of version
+control. Fetch it locally into the gitignored paths with:
+
+```sh
+scripts/fetch-pocs.sh
+```
+
+The fetch script clones <https://git.jbjflab.top/admin/cinder27.git> into
+`pocs/.cinder27-src` and restores the upstream files where the local harness and
+automation expect them. Pin a revision with `CINDER27_COMMIT=<sha>`.
+
+The tracked files in this directory are local additions: CVE and module
+writeups, `INDEX.md`, `automation/`, device logs, `README.md`, and
+`PROVENANCE.md`. The upstream README is available locally after fetching as
+`CINDER27-README.md`.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `cves/CVE-<id>/` | Standalone C trigger, Swift harness source, and seed builder for one CVE |
 | `cves/CVE-<id>.md` | Local writeup for that CVE (result, crash, source notes) |
-| `<module>/` | Code for a module without a CVE number (tools, probes, baselines) |
-| `<module>.md` | Local writeup for that module |
-| `Sources/`, `scripts/`, `Resources/`, `Info.plist` | The Cinder27 app harness and build scripts |
+| `<module>.md` | Local writeup for a module without a CVE number |
 | `automation/` | Module list, writeup/coverage generators, external-PoC links |
 | `logs/` | Device sweep results, crash reports, `VALIDATION.md`, annotations |
-| `docs/`, `tools/` | Upstream Cinder27 reference notes and helper scripts |
 | `INDEX.md` | Generated index of all writeups |
+| `cves/CVE-<id>/` | Fetched upstream trigger/harness/seed source (ignored) |
+| `<module>/` | Fetched upstream module code (ignored) |
+| `Sources/`, `scripts/`, `Resources/`, `Info.plist` | Fetched upstream app harness (ignored) |
+| `docs/`, `tools/` | Fetched upstream reference notes and helpers (ignored) |
+| `CINDER27-README.md` | Fetched upstream README (ignored) |
 
-`docs/` here is upstream Cinder27 reference material; the repository's own
-research docs are in [`../docs/`](../docs/).
+`docs/` here is upstream Cinder27 reference material after fetching; the
+repository's own research docs are in [`../docs/`](../docs/).
 
 ## Cinder27
 
-- Source: <https://git.jbjflab.top/admin/cinder27>
+- Upstream site: <https://jbjflab.top>
+- Git source: <https://git.jbjflab.top/admin/cinder27>
 - Author/owner: `admin` / `JBJF` (commit author)
 - Base commit: `7949c7ce9fab8139e961058d8ddd60b2bae47a09` (2026-10-29)
 - Updated snapshot: `fc17f7af7d88add68afd265883956504453e52f8` (2026-10-31)
-- Imported: 2026-12-05; updated 2026-12-07
-- License: **none declared upstream.** The files are reproduced here verbatim
-  with attribution for local security research, at the repository owner's
-  request. If you are the author and want them removed or relicensed, open an
-  issue and they will be removed.
-- Ownership: the imported Cinder27 material is not owned by this repository's
-  author. Local additions under `pocs/` (writeups, `INDEX.md`, and
-  `automation/`) are part of this repository's AGPL-3.0-licensed contents.
+- License: **none declared upstream.** All rights remain with the upstream
+  author. The code is fetched locally for security research only; it is not
+  relicensed or redistributed by this repository. If you are the author and
+  want it handled differently, open an issue.
 
 Cinder27 is an iOS 17.0–27.1 vulnerability-verification lab whose primary target
-is iOS 27.0.1 / `24A446` (the build in this repo and in the test VM). It ships
-34 CVE folders and 11 no-CVE module folders, each with a standalone C trigger
-where applicable, a Swift version for the app harness, and (for some) a Python
-seed builder. The C twins build against public Apple frameworks and can be run
-on a host; the Swift versions run inside the bundled `Cinder27.app` harness on a
-device.
+is iOS 27.0.1 / `24A446`. It ships CVE folders and no-CVE module folders, each
+with standalone triggers, a Swift version for the app harness, and (for some) a
+Python seed builder.
+
+## Ownership
+
+The imported Cinder27 material is not owned by this repository's author. Local
+additions under `pocs/` (writeups, `INDEX.md`, `automation/`, and the local log
+records) are part of this repository's AGPL-3.0-licensed contents.
 
 ## CVEs covered
 
 The generated [`INDEX.md`](INDEX.md) and the per-CVE writeups are authoritative.
-The main upstream set:
+The main set covered by the writeups:
 
 | CVE | Component | Bug class (upstream) |
 | --- | --- | --- |
@@ -99,7 +108,7 @@ The main upstream set:
 
 ## Running a C twin on the host (macOS)
 
-The C files are self-contained. Example:
+Fetch the upstream sources first, then:
 
 ```sh
 cd pocs/cves/CVE-2026-112488

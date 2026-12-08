@@ -33,6 +33,7 @@ scripts/bootstrap.sh --decompile  # also export every dylib with Zword
 ```sh
 scripts/fetch-firmware.sh        # download IPSWs, verify SHA-1, extract caches
 scripts/extract-dylibs.sh        # pull CoreGraphics, ImageIO, ... from the cache
+scripts/fetch-pocs.sh           # clone Cinder27 into gitignored pocs/ paths
 scripts/regenerate-analysis.sh   # ipsw diff -> analysis/
 scripts/decompile-all.sh         # Zword sweep-export -> 27.x/decompiled/*.tsv
 ```

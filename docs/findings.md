@@ -123,9 +123,9 @@ CoreGraphics and ImageIO are the focus of the local Zword decompilation. Their s
 
 ## Public PoC validation (2026-12-05)
 
-The vendored Cinder27 lab (`pocs/`, third-party; see
-`pocs/README.md`) was built for the device and run on the local vphone machine
-`test` (iPhone17,3, iOS 27.0.1 `24A446`).
+The Cinder27 lab (`pocs/`, third-party; fetched locally with
+`scripts/fetch-pocs.sh`; see `pocs/README.md`) was built for the device and run
+on the local vphone machine `test` (iPhone17,3, iOS 27.0.1 `24A446`).
 
 - **CVE-2026-112611** (`cg.shading`, CoreGraphics Type-5 shading): crashed the
   harness. `EXC_BAD_ACCESS` / `SIGSEGV`, `KERN_INVALID_ADDRESS at
