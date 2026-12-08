@@ -189,6 +189,15 @@ See [pocs/README.md](pocs/README.md) and
 [pocs/PROVENANCE.md](pocs/PROVENANCE.md). Use upstream PoCs only on a device you
 own.
 
+### Original local PoCs
+
+These are this repository's own AGPL-3.0 code, not Cinder27 material:
+
+- [CFF2 charstring probe](pocs/local/font-cff2/README.md): generates CFF2
+  `blend`/`vsindex` stress fonts and loads them through CoreText. On the iOS
+  27.0.1 test VM, the plain control produced a glyph path; the blend variants
+  produced no path and no crash.
+
 ## Reverse engineering with Zword
 
 [Zword](https://github.com/sai2fast/zword) is the primary headless decompiler.

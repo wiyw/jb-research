@@ -30,6 +30,7 @@ writeups, `INDEX.md`, `automation/`, device logs, `README.md`, and
 | `cves/CVE-<id>.md` | Local writeup for that CVE (result, crash, source notes) |
 | `<module>.md` | Local writeup for a module without a CVE number |
 | `automation/` | Module list, writeup/coverage generators, external-PoC links |
+| `local/` | Original local probes (AGPL-3.0), such as the CFF2 charstring stress harness |
 | `logs/` | Device sweep results, crash reports, `VALIDATION.md`, annotations |
 | `INDEX.md` | Generated index of all writeups |
 | `cves/CVE-<id>/` | Fetched upstream trigger/harness/seed source (ignored) |
