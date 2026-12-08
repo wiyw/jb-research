@@ -97,16 +97,17 @@ flowchart TD
     dylibs --> cutter
     dylibs --> diff
 ```
-
+<!-- mermaid-static:start readme-1 -->
 <details>
-<summary>📱 View static diagram (for GitHub Mobile app)</summary>
+<summary>View static diagram</summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
-  <img src="docs/architecture.svg" alt="Architecture diagram for jb-research">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/readme-1-dark.svg">
+  <img src="docs/diagrams/readme-1.svg" alt="Static diagram for README.md">
 </picture>
 
 </details>
+<!-- mermaid-static:end -->
 
 ## What it produces
 

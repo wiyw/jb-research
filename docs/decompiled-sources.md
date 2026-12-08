@@ -18,6 +18,17 @@ flowchart LR
     rows --> search["Zword find-function / find-string / callers"]
     bin --> single["zword decompile --text"]
 ```
+<!-- mermaid-static:start docs-decompiled-sources-1 -->
+<details>
+<summary>View static diagram</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/docs-decompiled-sources-1-dark.svg">
+  <img src="diagrams/docs-decompiled-sources-1.svg" alt="Static diagram for docs/decompiled-sources.md">
+</picture>
+
+</details>
+<!-- mermaid-static:end -->
 
 ## What the export contains
 

@@ -1,0 +1,6 @@
+flowchart LR
+    bin["Extracted dylib or dyld cache image"] --> sweep["zword sweep-export"]
+    sweep --> tsv["27.x/decompiled/*.tsv"]
+    tsv --> rows["address | status | base64 pseudocode | JSON"]
+    rows --> search["Zword find-function / find-string / callers"]
+    bin --> single["zword decompile --text"]

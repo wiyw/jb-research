@@ -1,4 +1,4 @@
-.PHONY: setup fetch firmware decompile check
+.PHONY: setup fetch firmware decompile diagrams check
 
 setup:
 	scripts/setup.sh
@@ -11,6 +11,9 @@ firmware:
 
 decompile:
 	scripts/decompile-all.sh
+
+diagrams:
+	scripts/render-mermaid.sh
 
 check:
 	scripts/check.sh

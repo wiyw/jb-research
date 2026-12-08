@@ -37,6 +37,7 @@ def visible_markdown(text):
 
 
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+HTML_LINK = re.compile(r'(?:src|srcset)="([^"]+)"')
 
 
 def main(paths):
@@ -46,8 +47,15 @@ def main(paths):
         if not source.is_file():
             continue
         text = visible_markdown(source.read_text(encoding="utf-8"))
-        for match in LINK.finditer(text):
-            raw = match.group(1).strip()
+        targets = [match.group(1) for match in LINK.finditer(text)]
+        targets += [
+            part.strip().split()[0]
+            for match in HTML_LINK.finditer(text)
+            for part in match.group(1).split(",")
+            if part.strip()
+        ]
+        for raw in targets:
+            raw = raw.strip()
             if raw.startswith("<") and raw.endswith(">"):
                 raw = raw[1:-1]
             if not raw or raw.startswith(

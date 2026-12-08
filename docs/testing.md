@@ -23,6 +23,17 @@ sequenceDiagram
     Harness->>Guest: autorun module
     Guest-->>Logs: run JSONL + crash IPS
 ```
+<!-- mermaid-static:start docs-testing-1 -->
+<details>
+<summary>View static diagram</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/docs-testing-1-dark.svg">
+  <img src="diagrams/docs-testing-1.svg" alt="Static diagram for docs/testing.md">
+</picture>
+
+</details>
+<!-- mermaid-static:end -->
 
 ## 1. Fetch sources and firmware
 

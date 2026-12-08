@@ -3,7 +3,10 @@
 `analysis/27_0_1_24A446_vs_27_2_24B119/` compares iOS 27.0.1 (24A446) with
 27.2 (24B119) for `iPhone17,3`. The report is generated locally by `ipsw diff`
 from the two restore images and is not committed (it is derived from Apple
-firmware). Regenerate it with `scripts/regenerate-analysis.sh`, or directly:
+firmware). A browsable copy is published at
+[wiyw/jb-research-analysis](https://github.com/wiyw/jb-research-analysis)
+under CC0-1.0; regenerate locally for the authoritative current diff. Use
+`scripts/regenerate-analysis.sh`, or directly:
 
 ```sh
 ipsw diff \
@@ -25,6 +28,17 @@ flowchart LR
     diff --> dylibs["DYLIBS/"]
     summary --> findings["docs/findings.md"]
 ```
+<!-- mermaid-static:start docs-analysis-1 -->
+<details>
+<summary>View static diagram</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/docs-analysis-1-dark.svg">
+  <img src="diagrams/docs-analysis-1.svg" alt="Static diagram for docs/analysis.md">
+</picture>
+
+</details>
+<!-- mermaid-static:end -->
 
 ## Layout
 

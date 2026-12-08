@@ -37,6 +37,7 @@ scripts/fetch-pocs.sh           # clone Cinder27 into gitignored pocs/ paths
 scripts/regenerate-analysis.sh   # ipsw diff -> analysis/
 scripts/decompile-all.sh         # Zword sweep-export -> 27.x/decompiled/*.tsv
 scripts/check.sh                 # shell/Python/JSON/link/layout checks
+scripts/render-mermaid.sh        # sync/rerender static Mermaid fallbacks
 ```
 
 `fetch-firmware.sh` is idempotent: existing IPSWs and caches are reused after

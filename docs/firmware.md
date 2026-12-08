@@ -14,6 +14,17 @@ flowchart LR
     ipsw_file --> diff["ipsw diff"]
     diff --> report["analysis/ (local)"]
 ```
+<!-- mermaid-static:start docs-firmware-1 -->
+<details>
+<summary>View static diagram</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/docs-firmware-1-dark.svg">
+  <img src="diagrams/docs-firmware-1.svg" alt="Static diagram for docs/firmware.md">
+</picture>
+
+</details>
+<!-- mermaid-static:end -->
 
 ## Install the tooling
 

@@ -49,3 +49,4 @@ Underlying commands:
 - Cinder27 has no upstream license. Do not relicense fetched upstream files; only local additions under `pocs/` are AGPL-3.0.
 - CI runs on `ubuntu-latest` and must not require Apple Silicon, IPSWs, Zword, or Cutter. Keep `scripts/check.sh` portable; CI uses `shellcheck scripts/*.sh` and validates `public-cves.json`, `pocs/automation/external-pocs.json`, and relative Markdown links.
 - Older notes may reference Ghidra or a Cutter-first workflow; the current primary workflow is Zword (`docs/zword.md`), with Cutter only for visual inspection.
+- Mermaid static fallbacks are generated. Edit the `mermaid` block in Markdown, then run `scripts/render-mermaid.sh`; do not hand-edit `docs/diagrams/` or the `<details>` marker blocks.

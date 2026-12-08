@@ -3,7 +3,9 @@
 A curated summary of the generated diff in
 `analysis/27_0_1_24A446_vs_27_2_24B119/`. The full lists, including every
 updated file, are in that report; this page highlights the shape of the
-release and the areas most relevant to this repository.
+release and the areas most relevant to this repository. The generated reports
+are also published at
+[wiyw/jb-research-analysis](https://github.com/wiyw/jb-research-analysis).
 
 ## Kernel
 

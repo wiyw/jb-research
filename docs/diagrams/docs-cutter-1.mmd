@@ -1,0 +1,5 @@
+flowchart LR
+    bin["Extracted dylib"] --> open["scripts/open-cutter.sh"]
+    open --> gui["Cutter GUI"]
+    gui --> project["Local Cutter/rizin project"]
+    bin --> zword["Zword CLI / MCP<br/>(primary headless)"]

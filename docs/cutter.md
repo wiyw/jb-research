@@ -11,6 +11,17 @@ flowchart LR
     gui --> project["Local Cutter/rizin project"]
     bin --> zword["Zword CLI / MCP<br/>(primary headless)"]
 ```
+<!-- mermaid-static:start docs-cutter-1 -->
+<details>
+<summary>View static diagram</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/docs-cutter-1-dark.svg">
+  <img src="diagrams/docs-cutter-1.svg" alt="Static diagram for docs/cutter.md">
+</picture>
+
+</details>
+<!-- mermaid-static:end -->
 
 ## Install
 

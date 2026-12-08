@@ -18,6 +18,17 @@ flowchart LR
     mcp --> store
     store --> answer["functions, xrefs, callers, pseudocode"]
 ```
+<!-- mermaid-static:start docs-zword-1 -->
+<details>
+<summary>View static diagram</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/docs-zword-1-dark.svg">
+  <img src="diagrams/docs-zword-1.svg" alt="Static diagram for docs/zword.md">
+</picture>
+
+</details>
+<!-- mermaid-static:end -->
 
 ## Install
 
