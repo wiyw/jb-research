@@ -198,8 +198,11 @@ These are this repository's own AGPL-3.0 code, not Cinder27 material:
   27.0.1 test VM, the plain control produced a glyph path; the blend variants
   produced no path and no crash.
 - [IOSurface race probe](pocs/local/iosurface-race/README.md): concurrent
-  surface creation, locking, and property churn. A 10-second VM run completed
-  without a panic.
+  surface creation, locking, property churn, and user-client teardown. Multiple
+  VM runs completed without a panic.
+- [spec revoke race probe](pocs/local/spec-revoke-race/README.md): races pty
+  ioctls against repeated `revoke()` calls. A 30-second VM run completed without
+  a panic.
 
 ## Reverse engineering with Zword
 
@@ -276,6 +279,7 @@ guest bootstrap and run the harness per [testing.md](docs/testing.md).
 | [binaries.md](docs/binaries.md) | Dylib inventory, UUIDs, checksums, and inspection commands |
 | [decompiled-sources.md](docs/decompiled-sources.md) | Structure of Zword exports and how to search them |
 | [testing.md](docs/testing.md) | End-to-end vphone harness build, sweep, summarization, and decompile flow |
+| [public-sources.md](docs/public-sources.md) | Public iOS 27.0.1 research repositories consulted or tried |
 | [analysis.md](docs/analysis.md) | Generate and read the version diff reports |
 | [assessment.md](docs/assessment.md) | AppIntents binary diff and security assessment (27.0.1 to 27.2) |
 | [findings.md](docs/findings.md) | Curated 27.0.1 to 27.2 release diff highlights |

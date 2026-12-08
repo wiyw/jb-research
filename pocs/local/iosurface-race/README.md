@@ -13,6 +13,10 @@ hit the race; a kernel panic or crash is the interesting signal.
 A 10-second run on the iOS 27.0.1 test VM completed without a panic:
 `create=300485 lock=1869944 property=255013`.
 
+The `exit` mode races user-client teardown by forking children that start
+workers and then `_exit` while the threads are active. On the VM, 5- and
+15-second runs completed 1,214 and 3,829 child processes without a panic.
+
 ## Build and run on macOS
 
 ```sh

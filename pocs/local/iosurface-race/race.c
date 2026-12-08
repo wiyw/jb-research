@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
 
 static atomic_int stopping;
@@ -105,10 +108,42 @@ static void *property(void *arg) {
     return NULL;
 }
 
+static void run_exit_race(int seconds) {
+    time_t end = time(NULL) + seconds;
+    unsigned long children = 0;
+    while (time(NULL) < end) {
+        pid_t pid = fork();
+        if (pid == 0) {
+            shared_surface = make_surface(7);
+            if (!shared_surface) {
+                _exit(1);
+            }
+            pthread_t threads[4];
+            pthread_create(&threads[0], NULL, creator, (void *)(uintptr_t)1);
+            pthread_create(&threads[1], NULL, creator, (void *)(uintptr_t)2);
+            pthread_create(&threads[2], NULL, locker, NULL);
+            pthread_create(&threads[3], NULL, property, NULL);
+            usleep(2000);
+            _exit(0);
+        }
+        if (pid < 0) {
+            perror("fork");
+            break;
+        }
+        waitpid(pid, NULL, 0);
+        children++;
+    }
+    printf("iosurface exit race complete: children=%lu\n", children);
+}
+
 int main(int argc, char **argv) {
     int seconds = argc > 1 ? atoi(argv[1]) : 10;
     if (seconds <= 0) {
         seconds = 10;
+    }
+    if (argc > 2 && strcmp(argv[2], "exit") == 0) {
+        run_exit_race(seconds);
+        return 0;
     }
 
     shared_surface = make_surface(7);
