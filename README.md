@@ -197,6 +197,9 @@ These are this repository's own AGPL-3.0 code, not Cinder27 material:
   `blend`/`vsindex` stress fonts and loads them through CoreText. On the iOS
   27.0.1 test VM, the plain control produced a glyph path; the blend variants
   produced no path and no crash.
+- [IOSurface race probe](pocs/local/iosurface-race/README.md): concurrent
+  surface creation, locking, and property churn. A 10-second VM run completed
+  without a panic.
 
 ## Reverse engineering with Zword
 
