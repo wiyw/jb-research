@@ -22,6 +22,8 @@
 - Diff: `scripts/regenerate-analysis.sh`
 - Whole-set decompile: `scripts/decompile-all.sh` (Zword)
 - One binary/function: `scripts/zword-decompile.sh <binary> [-o out] [-f sym] [--list] [--find-function NAME] [--find-string TEXT] [--image IMAGE]`
+- Compare builds: `scripts/zword-diff.sh <old> <new> [--changed|--pair NAME]`
+- Convert a sweep TSV: `scripts/zword-tsv-to-c.py <tsv> [out.c]`
 - GUI fallback: `scripts/open-cutter.sh <binary>`
 - Repo checks: `scripts/check.sh` (or `make check`)
 

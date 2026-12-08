@@ -24,7 +24,8 @@ Actions (default: whole-binary sweep-export):
       --metadata-kind K   Metadata kind (classes, selectors, swift_types, ...)
 
 Options:
-  -o, --output FILE       Output for -f (text) or whole-binary export (TSV)
+  -o, --output FILE       Output for -f (text) or whole-binary export
+                          (TSV, or C-like text when FILE ends in .c)
       --store DIR         Zword store (default: 27.x/.zword beside the target)
       --image IMAGE       dyld shared cache image (index, install name or name)
       --kext KEXT         kernelcache kext bundle id
@@ -315,9 +316,22 @@ if [ -z "$OUT" ]; then
 fi
 [ ! -e "$OUT" ] || die "refusing to overwrite existing export: $OUT"
 mkdir -p "$(dirname "$OUT")"
-args=(sweep-export "$TARGET" --output "$OUT" --store "$STORE")
+export_tsv="$OUT"
+clean_c=0
+if [[ "$OUT" == *.c ]]; then
+  clean_c=1
+  export_tsv="$(dirname "$OUT")/.zword-export.$$.tsv"
+  rm -f "$export_tsv"
+  trap 'rm -f "$export_tsv"' EXIT
+fi
+args=(sweep-export "$TARGET" --output "$export_tsv" --store "$STORE")
 if [ -n "$WORKERS" ]; then
   args+=(--workers "$WORKERS")
 fi
 "$ZWORD" "${args[@]}"
-log "Wrote Zword pseudocode TSV to $OUT"
+if [ "$clean_c" -eq 1 ]; then
+  python3 "$SCRIPTS_DIR/zword-tsv-to-c.py" "$export_tsv" "$OUT" "$(basename "$BIN")"
+  log "Wrote Zword pseudocode C to $OUT"
+else
+  log "Wrote Zword pseudocode TSV to $OUT"
+fi

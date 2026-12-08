@@ -111,6 +111,28 @@ scripts/zword-decompile.sh 27.2/extracted_dylibs/ImageIO \
 scripts/zword-decompile.sh 27.2/extracted_dylibs/ImageIO --metadata
 ```
 
+A whole-binary export whose output ends in `.c` is decoded from Zword's sweep
+TSV into readable pseudocode. An existing TSV can be converted directly:
+
+```sh
+scripts/zword-tsv-to-c.py 27.2/decompiled/ImageIO.tsv 27.2/decompiled/ImageIO.c
+```
+
+## Comparing two builds
+
+`scripts/zword-diff.sh` wraps `zword diff` (MCP tool `diff_binaries`):
+
+```sh
+scripts/zword-diff.sh 27.0.1/extracted_dylibs/ImageIO 27.2/extracted_dylibs/ImageIO
+scripts/zword-diff.sh 27.0.1/extracted_dylibs/ImageIO 27.2/extracted_dylibs/ImageIO \
+  --changed --name-contains HDR
+scripts/zword-diff.sh 27.0.1/extracted_dylibs/ImageIO 27.2/extracted_dylibs/ImageIO \
+  --pair IIOGetHDRGainMap
+```
+
+The default store for a cross-version diff is `.zword/` at the repository root;
+pass `--store 27.2/.zword` to reuse a version store.
+
 ## Targeting the shared cache or an IPSW
 
 Pass the main dyld cache path and select an image with `--image`:

@@ -41,6 +41,13 @@ flowchart LR
 | 3 | base64-encoded C-like pseudocode |
 | 4 | JSON details: status, coverage, pins, line count |
 
+To turn a TSV into one readable C-like file:
+
+```sh
+scripts/zword-tsv-to-c.py 27.2/decompiled/CoreGraphics.tsv \
+  27.2/decompiled/CoreGraphics.c
+```
+
 For readable text instead of a whole-binary TSV, decompile one function:
 
 ```sh

@@ -42,7 +42,8 @@ scripts/render-mermaid.sh        # sync/rerender static Mermaid fallbacks
 
 `fetch-firmware.sh` is idempotent: existing IPSWs and caches are reused after
 the checksum check. The same entry points are available through `make`:
-`make setup`, `make fetch`, `make firmware`, `make decompile`, and `make check`.
+`make setup`, `make fetch`, `make firmware`, `make decompile`, `make diagrams`,
+and `make check`.
 
 ## Decompiling one binary or function
 
@@ -69,6 +70,18 @@ scripts/zword-decompile.sh 27.2/extracted_dylibs/libxpc.dylib \
   --find-function xpc_connection --contains
 scripts/zword-decompile.sh 27.2/extracted_dylibs/libxpc.dylib \
   --find-string "Connection invalid"
+
+# Whole binary as readable C-like text instead of TSV
+scripts/zword-decompile.sh 27.2/extracted_dylibs/libxpc.dylib \
+  -o 27.2/decompiled/libxpc.c
+
+# Convert an existing sweep-export TSV
+scripts/zword-tsv-to-c.py 27.2/decompiled/libxpc.dylib.tsv \
+  27.2/decompiled/libxpc.c
+
+# Compare two builds
+scripts/zword-diff.sh 27.0.1/extracted_dylibs/libxpc.dylib \
+  27.2/extracted_dylibs/libxpc.dylib --changed
 ```
 
 ## Targeting the shared cache in `data/`
