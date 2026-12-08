@@ -227,7 +227,10 @@ Then open the **Decompiler** pane. See [cutter.md](docs/cutter.md).
 `analysis/27_0_1_24A446_vs_27_2_24B119/`, comparing the kernel, kexts, Mach-O
 images, and the dyld shared cache. The report is local-only and gitignored;
 `scripts/setup.sh`/`scripts/bootstrap.sh` regenerate it automatically. The
-top-level report summarizes:
+generated reports are also published for browsing at
+[wiyw/jb-research-analysis](https://github.com/wiyw/jb-research-analysis)
+(CC0-1.0); regenerate locally for the authoritative current diff. The top-level
+report summarizes:
 
 - Kernel version and build timestamps
 - New, removed, and updated kexts
