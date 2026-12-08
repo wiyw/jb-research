@@ -2,22 +2,30 @@
 
 These scripts reconstruct every local artifact from the pinned firmware. None
 of the generated output is committed: the IPSWs, extracted dylibs, decompiled
-C, and diff reports are all gitignored because they contain Apple binaries or
-derived code.
+exports, and diff reports are all gitignored because they contain Apple
+binaries or derived code.
 
 ## Requirements
 
 - macOS on Apple Silicon (the tracked dylibs are `arm64e`)
 - [`ipsw`](https://blacktop.github.io/ipsw): `brew install ipsw`
-- [Cutter](https://cutter.re) for decompilation: `brew install --cask cutter`
-  (its bundled rizin includes the rz-ghidra decompiler)
-- `rizin` on `PATH` is also accepted; set `RIZIN=/path/to/rizin` to override
+- [Zword](https://github.com/sai2fast/zword), the primary headless decompiler
+  (Rust 1.98+):
+  ```sh
+  cargo install --locked --git https://github.com/sai2fast/zword \
+    --bin zword --bin zword-mcp
+  zword-mcp setup
+  ```
+- `jq`, `python3`, and `git` for automation
+- Optional: [Cutter](https://cutter.re) for visual GUI inspection only:
+  `brew install --cask cutter`
 
 ## One-shot setup
 
 ```sh
+scripts/setup.sh                 # host tools, Rust/Zword, MCP registration
 scripts/bootstrap.sh              # download + verify + extract + diff
-scripts/bootstrap.sh --decompile  # also decompile every dylib to C
+scripts/bootstrap.sh --decompile  # also export every dylib with Zword
 ```
 
 ## Individual steps
@@ -26,7 +34,7 @@ scripts/bootstrap.sh --decompile  # also decompile every dylib to C
 scripts/fetch-firmware.sh        # download IPSWs, verify SHA-1, extract caches
 scripts/extract-dylibs.sh        # pull CoreGraphics, ImageIO, ... from the cache
 scripts/regenerate-analysis.sh   # ipsw diff -> analysis/
-scripts/decompile-all.sh         # Cutter/rz-ghidra -> 27.x/decompiled/*.c
+scripts/decompile-all.sh         # Zword sweep-export -> 27.x/decompiled/*.tsv
 ```
 
 `fetch-firmware.sh` is idempotent: existing IPSWs and caches are reused after
@@ -35,32 +43,61 @@ the checksum check.
 ## Decompiling one binary or function
 
 ```sh
-# Whole binary -> C (default output is <binary>.c)
-scripts/cutter-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
-  -o 27.2/decompiled/CoreGraphics.c
+# Whole binary -> TSV of pinned pseudocode (default path under 27.x/decompiled/)
+scripts/zword-decompile.sh 27.2/extracted_dylibs/CoreGraphics
 
-# One function by symbol or address
-scripts/cutter-decompile.sh 27.2/extracted_dylibs/libxpc.dylib \
-  -f sym._xpc_retain
+# Explicit output
+scripts/zword-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
+  -o 27.2/decompiled/CoreGraphics.tsv
+
+# One function as text
+scripts/zword-decompile.sh 27.2/extracted_dylibs/libxpc.dylib -f _xpc_retain
+
+# Several functions into one text file
+scripts/zword-decompile.sh 27.2/extracted_dylibs/libxpc.dylib \
+  -f _xpc_retain -f _xpc_release -o /tmp/xpc-functions.c
 
 # List functions
-scripts/cutter-decompile.sh 27.2/extracted_dylibs/libxpc.dylib --list
+scripts/zword-decompile.sh 27.2/extracted_dylibs/libxpc.dylib --list
 
-# Open in the Cutter GUI
+# Find a function or string
+scripts/zword-decompile.sh 27.2/extracted_dylibs/libxpc.dylib \
+  --find-function xpc_connection --contains
+scripts/zword-decompile.sh 27.2/extracted_dylibs/libxpc.dylib \
+  --find-string "Connection invalid"
+```
+
+## Targeting the shared cache in `data/`
+
+Pass the main dyld cache and select an image with `--image`:
+
+```sh
+scripts/zword-decompile.sh \
+  27.2/data/24B119__iPhone17,3/dyld_shared_cache_arm64e \
+  --image libxpc.dylib -f _xpc_retain
+```
+
+`scripts/zword-decompile.sh` can also take an IPSW path; it extracts the dyld
+cache with `ipsw extract --dyld --dyld-arch arm64e` first and then requires
+`--image`.
+
+## Zword store
+
+`--store` defaults to the matching version directory:
+
+- `27.0.1/...` -> `27.0.1/.zword/`
+- `27.2/...` -> `27.2/.zword/`
+- otherwise -> `.zword/` at the repository root
+
+These stores are gitignored. Set `ZWORD=/path/to/zword` to override the CLI
+binary.
+
+## Optional Cutter GUI
+
+```sh
 scripts/open-cutter.sh 27.2/extracted_dylibs/libxpc.dylib
 ```
 
-The headless decompiler uses the same rz-ghidra engine as Cutter's decompiler
-pane, so results match the GUI. For large libraries, prefer decompiling a
-single function while investigating instead of the whole program.
-
-## How rizin is located
-
-1. `$RIZIN`, if set and executable
-2. `rizin` on `PATH`
-3. the rizin bundled in `Cutter.app` (copied to
-   `~/.cache/jb-research/cutter-rizin` and re-signed so its `@rpath` resolves
-   outside the bundle)
-
-When the Cutter fallback is used, the scripts also set `RZ_LIB_PLUGINS` and
-`ghidra.sleighhome` to the bundle's plugin and Sleigh directories.
+Cutter and its bundled rizin are only needed for the GUI. The legacy
+`scripts/cutter-decompile.sh` remains for manual comparison but is not used by
+`bootstrap.sh` or `decompile-all.sh`.

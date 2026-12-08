@@ -1,83 +1,91 @@
-# Decompiled sources
+# Generated analysis exports
 
-The C files under `27.0.1/decompiled/` and `27.2/decompiled/` are generated
-locally with Cutter's rizin + rz-ghidra (the Ghidra decompiler). They are
-**not** committed. Generate them with:
+The exports under `27.0.1/decompiled/` and `27.2/decompiled/` are generated
+locally with Zword. They are **not** committed. Generate them with:
 
 ```sh
 scripts/decompile-all.sh
 # or one binary:
-scripts/cutter-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
-  -o 27.2/decompiled/CoreGraphics.c
+scripts/zword-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
+  -o 27.2/decompiled/CoreGraphics.tsv
 ```
-
-Output is a concatenation of every analyzed function, produced by
-`pdg @@F` in rizin. It is pseudocode meant to be searched and read, not built.
 
 ## What the export contains
 
-Each function is emitted with its recovered signature, for example:
+`zword sweep-export` writes one TSV row per function:
 
-```c
-int64_t sym._xpc_retain(int64_t param_1)
-{
-    code *UNRECOVERED_JUMPTABLE_00;
-    uint64_t uVar1;
-    ...
-}
+| Column | Contents |
+| --- | --- |
+| 1 | function address |
+| 2 | sweep status |
+| 3 | base64-encoded C-like pseudocode |
+| 4 | JSON details: status, coverage, pins, line count |
+
+For readable text instead of a whole-binary TSV, decompile one function:
+
+```sh
+scripts/zword-decompile.sh 27.2/extracted_dylibs/ImageIO -f IIOGetHDRGainMap
 ```
 
-Names come from whatever symbols survived in the shared cache. Demangled
-C++/Swift names appear when available; unnamed code is `fcn.<address>`, and
-imports/Objective-C methods keep `sym.*` names. `rz-ghidra` also emits
-`// WARNING:` comments for bad control flow, missing calling conventions, and
-unmapped variables.
+The pseudocode has recovered signatures, reconstructed types, and Zword's
+inferred names. Names come from Mach-O symbols, imports, Objective-C/Swift
+metadata, and inference where no table names a function.
 
 ## Searching it
 
-```sh
-# Locate a symbol or family
-grep -n 'CGPDF' 27.2/decompiled/CoreGraphics.c | head -40
-grep -n 'DisplayList' 27.2/decompiled/CoreGraphics.c | head -40
-
-# Find a function body by a name fragment
-grep -n 'readAnnotations' 27.2/decompiled/CoreGraphics.c
-
-# ImageIO HDR and metadata paths
-grep -n 'HDRGainMap' 27.2/decompiled/ImageIO.c | head
-grep -n 'IIODictionary' 27.2/decompiled/ImageIO.c | head
-```
-
-Search the two versions and diff the hits to spot changed logic:
+Prefer Zword's indexed queries over grepping the TSV:
 
 ```sh
-grep -n 'HDRGainMap' 27.0.1/decompiled/ImageIO.c
-grep -n 'HDRGainMap' 27.2/decompiled/ImageIO.c
+# Function or symbol name
+scripts/zword-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
+  --find-function CGPDF --contains
+
+# String and the functions that reference it
+scripts/zword-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
+  --find-string "HDRGainMap"
+
+# Callers and their arguments
+scripts/zword-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
+  --callers CGPDFGetUserSpaceTransform
+scripts/zword-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
+  --caller-args CGPDFGetUserSpaceTransform --arg 1
 ```
 
-For structural comparisons, the generated `analysis/.../DYLIBS/` reports are
-faster than diffing million-line C files.
+The MCP tools `find_function`, `find_string`, `callers`, and `caller_args`
+answer the same questions with paging and structured JSON. See
+[zword.md](zword.md).
+
+## Comparing versions
+
+Run the same query against `27.0.1/extracted_dylibs/...` and
+`27.2/extracted_dylibs/...`, or use the MCP `diff_binaries` tool / CLI:
+
+```sh
+zword diff 27.0.1/extracted_dylibs/ImageIO 27.2/extracted_dylibs/ImageIO \
+  --store 27.2/.zword
+```
+
+The generated `analysis/.../DYLIBS/` reports are still the fastest structural
+comparison for the two releases.
 
 ## Limitations
 
-- Types are reconstructed. Expect `undefined`, `undefined4`, `long`, and
-  placeholder structs where the real type is not recoverable.
-- `arm64e` pointer-authentication instructions are disassembled as ordinary
-  AArch64; authenticated pointer operations may look unusual.
+- Types are reconstructed. Expect placeholders where the real type is not
+  recoverable.
+- `arm64e` pointer-authentication instructions are decoded as AArch64; expect
+  unusual authenticated-pointer operations.
 - Inlining, Swift thunks, and optimized tail calls can make control flow hard
   to follow.
-- Output is not valid, compilable C. Do not try to build it.
-- Names reflect what rizin recovered. Unnamed functions appear as
-  `fcn.<address>` and improve only if you rename them in Cutter.
+- Output is pseudocode, not valid compilable C.
+- Inferred function boundaries and names are marked as inferred; treat a
+  missing result from a partial index as inconclusive.
 
 ## Recommended workflow
 
-1. Generate only the binaries or functions you need.
-2. Use the C for fast text search and orientation.
-3. Open the same function in Cutter (`scripts/open-cutter.sh <binary>`) to
-   follow references, rename symbols, and retype variables.
-4. Keep notes in local Cutter/rizin project state rather than editing the
-   generated C.
-5. Re-run `cutter-decompile.sh` for a fresh snapshot after analysis changes.
-
-See [cutter.md](cutter.md) for the GUI and headless workflow.
+1. Generate only the binary or function you need.
+2. Use Zword or MCP queries for fast orientation.
+3. Use `callers`, `xrefs`, and `caller_args` to follow the data flow.
+4. Open the same function in Cutter only when you want the GUI
+   (`scripts/open-cutter.sh <binary>`).
+5. Keep notes in Zword annotations or local Cutter project state rather than
+   editing generated pseudocode.

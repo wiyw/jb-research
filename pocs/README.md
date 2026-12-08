@@ -42,6 +42,9 @@ research docs are in [`../docs/`](../docs/).
   with attribution for local security research, at the repository owner's
   request. If you are the author and want them removed or relicensed, open an
   issue and they will be removed.
+- Ownership: the imported Cinder27 material is not owned by this repository's
+  author. Local additions under `pocs/` (writeups, `INDEX.md`, and
+  `automation/`) are part of this repository's AGPL-3.0-licensed contents.
 
 Cinder27 is an iOS 17.0–27.1 vulnerability-verification lab whose primary target
 is iOS 27.0.1 / `24A446` (the build in this repo and in the test VM). It ships

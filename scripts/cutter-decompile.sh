@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Headless C decompilation with Cutter's bundled rizin + rz-ghidra.
+# Legacy headless C decompilation with Cutter's bundled rizin + rz-ghidra.
 #
-# The decompiler is the same Ghidra decompiler Cutter shows in its GUI, so the
-# output is comparable to a Cutter decompiler-pane export.
+# The primary headless workflow is scripts/zword-decompile.sh. This remains for
+# manual comparison when Cutter is installed.
 
 set -euo pipefail
 source "$(dirname "$0")/lib/common.sh"

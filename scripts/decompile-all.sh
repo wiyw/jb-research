@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Decompile every extracted dylib to C with Cutter's rizin + rz-ghidra.
+# Export pseudocode for every extracted dylib with Zword.
 #
-# Output goes to 27.x/decompiled/, which is local-only and gitignored. Expect
-# several minutes per large library (CoreGraphics and ImageIO are ~10 MB).
+# Output goes to 27.x/decompiled/*.tsv, which is local-only and gitignored.
+# Expect several minutes per large library (CoreGraphics and ImageIO are ~10 MB).
 
 set -euo pipefail
 source "$(dirname "$0")/lib/common.sh"
@@ -10,7 +10,7 @@ source "$(dirname "$0")/lib/common.sh"
 LIST="$SCRIPTS_DIR/binaries.txt"
 [ -f "$LIST" ] || die "missing binary list: $LIST"
 
-resolve_rizin
+resolve_zword
 
 for version in 27.0.1 27.2; do
   src="$REPO_ROOT/$version/extracted_dylibs"
@@ -30,9 +30,14 @@ for version in 27.0.1 27.2; do
       continue
     fi
     base="${name%.dylib}"
-    log "Decompiling $version/$name"
-    "$SCRIPTS_DIR/cutter-decompile.sh" "$bin" -o "$out/$base.c"
+    outfile="$out/$base.tsv"
+    if [ -e "$outfile" ]; then
+      warn "$outfile exists; skipping (remove it to export again)"
+      continue
+    fi
+    log "Exporting $version/$name with Zword"
+    "$SCRIPTS_DIR/zword-decompile.sh" "$bin" -o "$outfile"
   done <"$LIST"
 done
 
-log "Decompiled C ready under 27.0.1/decompiled and 27.2/decompiled"
+log "Zword exports ready under 27.0.1/decompiled and 27.2/decompiled"

@@ -69,37 +69,40 @@ scripts/extract-dylibs.sh
 If only one dylib is missing, re-run `scripts/extract-dylibs.sh`; it pulls the
 whole set listed in `scripts/binaries.txt` from the cache.
 
-## Cutter and rizin
+## Zword
 
-**`rizin not found` or `pdg` is not a command**
+**`zword not found`**
 
-Install Cutter (`brew install --cask cutter`) or a standalone rizin with the
-rz-ghidra plugin. The scripts prefer `$RIZIN`, then `rizin` on `PATH`, then the
-binary bundled in `Cutter.app`. See [cutter.md](cutter.md).
-
-**`No sleigh specification for AARCH64`**
-
-The rz-ghidra decompiler cannot find its Sleigh specs. When using Cutter's
-bundle this is set automatically. For a standalone install, point it at the
-plugin's spec directory:
+Install Zword and keep `~/.cargo/bin` on `PATH`:
 
 ```sh
-GHIDRA_SLEIGH=/path/to/rz_ghidra_sleigh \
-  scripts/cutter-decompile.sh 27.2/extracted_dylibs/ImageIO -f IIOGetHDRGainMap
+cargo install --locked --git https://github.com/sai2fast/zword \
+  --bin zword --bin zword-mcp
 ```
 
-**Cutter's bundled rizin will not run from a shell**
+See [zword.md](zword.md).
 
-It is hardened and its rpath is relative to the app bundle. The scripts cache a
-re-signed copy with an absolute rpath at
-`~/.cache/jb-research/cutter-rizin/rizin`. Delete that directory to force it to
-be recreated.
+**`store root is not private to this user`**
 
-**Import or analysis is very slow**
+Use `scripts/zword-decompile.sh`, which sets the store to `0700`, or run
+`chmod 700 27.x/.zword`.
 
-CoreGraphics and ImageIO are large. Let analysis finish once, then decompile a
-single function instead of the whole binary. For the GUI, analyze one binary at
-a time.
+**`--image` required or `image ... not found`**
+
+A dyld shared cache target needs `--image`. List image names with:
+
+```sh
+zword dyld-cache 27.2/data/24B119__iPhone17,3/dyld_shared_cache_arm64e \
+  images --query ImageIO
+```
+
+An IPSW target also needs `--image`.
+
+**An IPSW target fails**
+
+`scripts/zword-decompile.sh` extracts the dyld cache with `ipsw extract --dyld`
+into the matching `27.x/data/` first. Ensure `ipsw` is installed and the IPSW is
+under `27.0.1/` or `27.2/`, or extract once with `scripts/fetch-firmware.sh`.
 
 **Addresses look wrong or class-dump fails on the extracted Mach-O**
 
@@ -111,10 +114,36 @@ ipsw class-dump 27.2/data/24B119__iPhone17,3/dyld_shared_cache_arm64e \
   /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
 ```
 
-**The generated C will not compile**
+**The generated pseudocode will not compile**
 
-Expected. It is rizin/rz-ghidra pseudocode with reconstructed types. Treat it as
-searchable reference; use Cutter for analysis.
+Expected. It is Zword pseudocode with reconstructed types. Treat it as a
+searchable reference; use Zword queries or the optional Cutter GUI.
+
+## Cutter GUI (optional)
+
+**Cutter is not installed**
+
+`scripts/bootstrap.sh` does not require it. Install only for visual inspection:
+`brew install --cask cutter`.
+
+**`No sleigh specification for AARCH64`**
+
+This applies only to the legacy headless Cutter path. Prefer
+`scripts/zword-decompile.sh`; if you must use `cutter-decompile.sh`, point
+`GHIDRA_SLEIGH` at Cutter's `rz_ghidra_sleigh` directory.
+
+**Cutter's bundled rizin will not run from a shell**
+
+It is hardened and its rpath is relative to the app bundle. The legacy scripts
+cache a re-signed copy with an absolute rpath at
+`~/.cache/jb-research/cutter-rizin/rizin`. Delete that directory to force it to
+be recreated.
+
+**Analysis is very slow**
+
+CoreGraphics and ImageIO are large. Reuse the Zword store for repeat queries and
+decompile single functions during investigation. In the Cutter GUI, analyze one
+binary at a time.
 
 ## ipsw diff
 

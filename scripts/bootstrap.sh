@@ -2,12 +2,13 @@
 # One-shot local setup for a fresh clone or another machine.
 #
 # Downloads the pinned IPSWs, extracts the dyld shared caches and the dylib
-# set, regenerates the version diff, and optionally decompiles everything with
-# Cutter. Every generated artifact is local-only and gitignored.
+# set, regenerates the version diff, and optionally exports pseudocode for
+# everything with Zword. Every generated artifact is local-only and gitignored.
+# Cutter is optional and used only for visual GUI inspection.
 #
 # Usage:
 #   scripts/bootstrap.sh                 # fetch + extract + diff
-#   scripts/bootstrap.sh --decompile     # also decompile every dylib to C
+#   scripts/bootstrap.sh --decompile     # also export every dylib with Zword
 #   scripts/bootstrap.sh --no-analysis   # skip the diff report
 #   scripts/bootstrap.sh --no-firmware   # use existing data/ trees
 #   scripts/bootstrap.sh --decompile --no-analysis
@@ -41,12 +42,12 @@ if [ "$DO_ANALYSIS" -eq 1 ]; then
 fi
 
 if [ "$DO_DECOMPILE" -eq 1 ]; then
-  resolve_rizin
-  log "Using rizin: $RIZIN"
+  resolve_zword
+  log "Using zword: $ZWORD"
   "$SCRIPTS_DIR/decompile-all.sh"
 fi
 
 log "Bootstrap complete"
 log "  Local dylibs:      27.0.1/extracted_dylibs, 27.2/extracted_dylibs"
-log "  Local decompiled:  27.0.1/decompiled, 27.2/decompiled (with --decompile)"
+log "  Local Zword exports: 27.0.1/decompiled, 27.2/decompiled (with --decompile)"
 log "  Local diff report: analysis/27_0_1_24A446_vs_27_2_24B119"

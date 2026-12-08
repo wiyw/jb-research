@@ -1,8 +1,10 @@
 # vphone-cli setup (for other people)
 
 `scripts/setup.sh` installs the host toolchain (macOS + Apple Silicon, Xcode CLT,
-Homebrew, `ipsw`, `cutter`, `python@3`, `jq`, `git`). It stops on a non-Apple
-Silicon host.
+Homebrew, `ipsw`, `python@3`, `jq`, `git`), installs Rust/Zword when needed,
+registers the Zword MCP server, and prints the remaining vphone-launchpad steps.
+Cutter is optional for visual GUI inspection. It stops on a non-Apple Silicon
+host.
 
 The virtual iPhone (`vphone`, repo `Lakr233/vphone-cli`) needs more than the
 tools above, and some of it is a human step:

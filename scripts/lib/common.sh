@@ -19,6 +19,19 @@ die()  { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
 need() { command -v "$1" >/dev/null 2>&1 || die "missing '$1' (see docs/firmware.md)"; }
 
+resolve_zword() {
+  if [ -n "${ZWORD:-}" ] && [ -x "${ZWORD}" ]; then
+    export ZWORD
+    return 0
+  fi
+  if command -v zword >/dev/null 2>&1; then
+    ZWORD="$(command -v zword)"
+    export ZWORD
+    return 0
+  fi
+  die "zword not found. Install it from https://github.com/sai2fast/zword (cargo install --locked --git https://github.com/sai2fast/zword --bin zword --bin zword-mcp) or set ZWORD=/path/to/zword."
+}
+
 # Absolute path to an installed Cutter.app, if any.
 find_cutter_app() {
   if [ -n "${CUTTER_APP:-}" ] && [ -d "$CUTTER_APP" ]; then

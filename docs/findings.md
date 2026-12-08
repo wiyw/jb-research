@@ -108,8 +108,7 @@ the shared cache instead.
 
 `CoreGraphics`, `ImageIO`, `IMCore`, `IMDPersistence`, and `libxpc.dylib` are
 the default dylib set extracted locally (they are not redistributed).
-CoreGraphics and ImageIO are the focus of the local Cutter/rz-ghidra
-decompilation. Their section-level changes are in the generated
+CoreGraphics and ImageIO are the focus of the local Zword decompilation. Their section-level changes are in the generated
 `analysis/.../DYLIBS/` reports if those image names are present in the diff.
 
 ## Caveats

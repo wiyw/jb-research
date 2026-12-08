@@ -65,8 +65,9 @@ ipsw dyld extract "$DSC" libxpc.dylib  -o 27.2/extracted_dylibs
 ```
 
 Repeat with the `24A446__iPhone17,3` cache for the 27.0.1 copies. The result
-is an `arm64e` Mach-O shared library per image, ready to open in Cutter (see
-[cutter.md](cutter.md)).
+is an `arm64e` Mach-O shared library per image, ready for Zword
+(`scripts/zword-decompile.sh <binary>`) or the optional Cutter GUI (see
+[zword.md](zword.md) and [cutter.md](cutter.md)).
 
 `CoreGraphics`, `ImageIO`, `IMCore`, `IMDPersistence`, and `libxpc.dylib` are
 the default set in `scripts/binaries.txt`. The `data/` and

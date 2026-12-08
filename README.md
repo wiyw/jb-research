@@ -5,6 +5,9 @@ Reverse-engineering research notes and tooling for iOS, focused on the
 records the firmware inputs, how to extract and inspect them, and a
 version-to-version diff workflow for the iOS 27.0.1 and 27.2 release images.
 
+> **Platform:** This repository's scripts, VM workflow, and Zword tooling
+> require macOS on Apple Silicon. Linux and Windows are not supported.
+
 > **No proprietary code is hosted here.** The IPSWs, extracted Apple dylibs,
 > decompiled C, and generated diff reports are **not** committed. A clone
 > contains only scripts, documentation, and SHA-1 checksums; running
@@ -24,24 +27,25 @@ control and are regenerated locally.
 
 ## Quick start
 
-Requires macOS on Apple Silicon, [`ipsw`](https://blacktop.github.io/ipsw), and
-[Cutter](https://cutter.re) (its bundled rizin includes the Ghidra
-decompiler).
-
 ```sh
-brew install ipsw
-brew install --cask cutter
+# Host tools, Rust/Zword if needed, and MCP registration. Prints the remaining
+# vphone-launchpad steps.
+scripts/setup.sh
 
 # Download + verify the IPSWs, extract the dyld caches and dylibs, and rebuild
 # the version diff. Everything lands in gitignored paths.
 scripts/bootstrap.sh
 
-# Optional: decompile every extracted dylib to C with Cutter/rz-ghidra.
+# Optional: export pseudocode for every extracted dylib with Zword.
 scripts/bootstrap.sh --decompile
+
+# Optional: Cutter GUI fallback.
+brew install --cask cutter
 ```
 
 Individual steps, and single-binary or single-function decompilation, are in
-[scripts/README.md](scripts/README.md) and [docs/cutter.md](docs/cutter.md).
+[scripts/README.md](scripts/README.md) and [docs/zword.md](docs/zword.md).
+Cutter GUI usage is in [docs/cutter.md](docs/cutter.md).
 
 If you already have the `data/` and `extracted_dylibs/` trees, skip the
 download:
@@ -57,7 +61,7 @@ scripts/bootstrap.sh --no-firmware --decompile
    checksums.txt.sha1         IPSW checksum (tracked)
    data/                     Downloaded IPSW and cache (ignored)
    extracted_dylibs/         Mach-O arm64e dylibs (ignored)
-   decompiled/               Cutter/rz-ghidra C output (ignored)
+   decompiled/               Zword pseudocode exports (ignored)
 27.2/                         iOS 27.2 (same layout)
 analysis/                     `ipsw diff` reports (tracked)
 docs/                         Setup, analysis, and assessment guides
@@ -89,28 +93,38 @@ the device sweep that produced the writeups is in `pocs/logs/`. External public
 reproductions are linked (with their licenses) from
 `pocs/automation/external-pocs.json` and appear in the generated CVE writeups.
 
-## Reverse engineering with Cutter
+## Reverse engineering with Zword
 
-Binary analysis uses [Cutter](https://cutter.re), which drives rizin and the
-Ghidra decompiler through `rz-ghidra`. To inspect a dylib in the GUI:
+[Zword](https://github.com/sai2fast/zword) is the primary headless decompiler.
+`scripts/zword-decompile.sh` keeps its analysis store under the matching
+`27.x/.zword/` directory (gitignored) and can target extracted dylibs, a dyld
+shared cache image in `data/`, or an IPSW:
+
+```sh
+scripts/zword-decompile.sh 27.2/extracted_dylibs/ImageIO -f IIOGetHDRGainMap
+scripts/zword-decompile.sh 27.2/extracted_dylibs/ImageIO \
+  -o 27.2/decompiled/ImageIO.tsv
+scripts/zword-decompile.sh 27.2/extracted_dylibs/ImageIO --list
+scripts/zword-decompile.sh 27.2/extracted_dylibs/ImageIO \
+  --find-string "Unexpected EOF"
+scripts/zword-decompile.sh 27.2/data/24B119__iPhone17,3/dyld_shared_cache_arm64e \
+  --image ImageIO -f IIOGetHDRGainMap
+```
+
+`zword-mcp` exposes the same operations (`find_function`, `decompile`,
+`callers`, `caller_args`, `find_string`, `metadata`, `diff_binaries`) to MCP
+clients. See [zword.md](docs/zword.md) for the full workflow and
+[decompiled-sources.md](docs/decompiled-sources.md) for how to search exports.
+
+## Visual GUI inspection (optional)
+
+Cutter is not required. Use it only when you want the GUI:
 
 ```sh
 scripts/open-cutter.sh 27.2/extracted_dylibs/CoreGraphics
 ```
 
-Then open the **Decompiler** pane. For headless work, the same engine is
-wrapped by `scripts/cutter-decompile.sh`, which can decompile a whole binary or
-a single function:
-
-```sh
-scripts/cutter-decompile.sh 27.2/extracted_dylibs/ImageIO \
-  -o 27.2/decompiled/ImageIO.c
-scripts/cutter-decompile.sh 27.2/extracted_dylibs/ImageIO -f IIOGetHDRGainMap
-scripts/cutter-decompile.sh 27.2/extracted_dylibs/ImageIO --list
-```
-
-See [cutter.md](docs/cutter.md) for the workflow and [decompiled-sources.md](docs/decompiled-sources.md)
-for how to search and compare the generated C.
+Then open the **Decompiler** pane. See [cutter.md](docs/cutter.md).
 
 ## Version analysis
 
@@ -143,19 +157,30 @@ Host setup and VM creation: [vphone.md](docs/vphone.md).
 | Guide | Contents |
 | :---- | :------- |
 | [firmware.md](docs/firmware.md) | Download IPSWs, verify checksums, extract the cache and dylibs |
-| [cutter.md](docs/cutter.md) | Cutter GUI and headless rizin/rz-ghidra decompilation |
+| [zword.md](docs/zword.md) | Zword CLI/MCP workflow, stores, dyld-cache targeting, and MCP setup |
+| [cutter.md](docs/cutter.md) | Optional Cutter GUI for visual inspection |
 | [binaries.md](docs/binaries.md) | Dylib inventory, UUIDs, checksums, and inspection commands |
-| [decompiled-sources.md](docs/decompiled-sources.md) | Structure of the generated C and how to search it |
+| [decompiled-sources.md](docs/decompiled-sources.md) | Structure of Zword exports and how to search them |
 | [analysis.md](docs/analysis.md) | Generate and read the version diff reports |
 | [assessment.md](docs/assessment.md) | AppIntents binary diff and security assessment (27.0.1 to 27.2) |
 | [findings.md](docs/findings.md) | Curated 27.0.1 to 27.2 release diff highlights |
 | [vphone.md](docs/vphone.md) | Notarized vphone-launchpad setup and VM boot |
 | [glossary.md](docs/glossary.md) | Firmware, Mach-O, and tooling terminology |
-| [troubleshooting.md](docs/troubleshooting.md) | Common download, extraction, Cutter, and vphone issues |
+| [troubleshooting.md](docs/troubleshooting.md) | Common download, extraction, Zword, Cutter, and vphone issues |
 
 ## License
 
-Released under the GNU Affero General Public License v3.0. See `LICENSE`.
+The original contents of this repository (scripts, documentation, analysis,
+and automation) are released under the GNU Affero General Public License v3.0.
+See `LICENSE`.
+
+The Cinder27 PoC code and related upstream material under `pocs/` are
+third-party work and are **not** owned by this repository's author. They are
+not covered by that license: Cinder27 declares no upstream license and is
+included only with attribution for local security research. Local additions
+under `pocs/` (writeups, `INDEX.md`, and automation) are part of this
+repository's AGPL-licensed contents. See `pocs/README.md` and
+`pocs/PROVENANCE.md`.
 
 ## Disclaimer
 

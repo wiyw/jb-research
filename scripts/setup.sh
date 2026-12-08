@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="$HOME/.cargo/bin:$PATH"
+
 echo "==> checking host platform"
 if [ "$(uname -s)" != "Darwin" ]; then
   echo "setup.sh requires macOS. Stop here."
@@ -27,14 +30,49 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
 echo "==> installing tools"
-brew install ipsw cutter rizin python@3 jq git
+brew install ipsw python@3 jq git
+
+rust_version_ok() {
+  command -v rustc >/dev/null 2>&1 || return 1
+  rustc --version | awk '{ split($2, v, "."); exit !(v[1] > 1 || (v[1] == 1 && v[2] >= 98)) }'
+}
+
+if ! command -v zword >/dev/null 2>&1 || ! command -v zword-mcp >/dev/null 2>&1; then
+  echo "==> preparing Rust for Zword (requires 1.98+)"
+  if ! rust_version_ok; then
+    if command -v rustup >/dev/null 2>&1; then
+      rustup update stable
+    else
+      brew install rust
+    fi
+    export PATH="$HOME/.cargo/bin:$PATH"
+  fi
+  if ! rust_version_ok; then
+    echo "error: Rust 1.98+ is required to build Zword." >&2
+    echo "Install rustup from https://rustup.rs or run: brew install rust" >&2
+    exit 1
+  fi
+  echo "==> installing Zword"
+  cargo install --locked --force \
+    --git https://github.com/sai2fast/zword \
+    --bin zword --bin zword-mcp
+fi
 
 echo "==> verifying tools"
 ipsw version
-cutter --version
 python3 --version
 jq --version
-rizin --version 2>/dev/null || true
+zword --version
+zword-mcp --version
+if command -v cutter >/dev/null 2>&1; then
+  cutter --version
+else
+  echo "Cutter is optional (visual GUI only): brew install --cask cutter"
+fi
+
+echo "==> registering Zword MCP"
+zword-mcp setup --store "$REPO_ROOT/.zword" --import-root "$REPO_ROOT" || \
+  echo "warning: zword-mcp setup did not finish; run it manually after fixing the client configuration"
 
 echo "==> vphone-cli steps (manual)"
 echo "1. download https://github.com/Lakr233/vphone-cli/releases/latest"

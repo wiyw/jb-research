@@ -88,22 +88,31 @@ Terms used throughout this repository.
 : blacktop's CLI for downloading, extracting, diffing, and inspecting Apple
   firmware and Mach-O files.
 
+**Zword**
+: Primary headless reverse-engineering CLI. Decompiles Mach-O images, dyld
+  shared caches, IPSWs, and kernelcaches; keeps durable analysis in a local
+  `.zword/` store.
+
+**zword-mcp**
+: MCP server exposing Zword operations (`find_function`, `decompile`,
+  `callers`, `caller_args`, `find_string`, `metadata`, `diff_binaries`) to
+  agents.
+
 **Cutter**
-: Qt GUI for rizin. Used here to disassemble and decompile the extracted
-  dylibs and to annotate analysis locally.
+: Optional Qt GUI for rizin. Used here only for visual inspection and local
+  annotation; the primary workflow is Zword.
 
 **rizin**
-: The reverse-engineering framework underneath Cutter. Its CLI drives the
-  headless analysis and decompilation scripts.
+: The reverse-engineering framework underneath Cutter. Its CLI backs the
+  optional legacy Cutter headless path.
 
 **rz-ghidra**
 : rizin plugin that embeds the Ghidra decompiler. It provides the `pdg`
-  command and backs Cutter's decompiler pane.
+  command and backs Cutter's decompiler pane in the optional GUI workflow.
 
 **Sleigh (`ghidra.sleighhome`)**
-: Ghidra's processor-spec directory. `cutter-decompile.sh` points
-  `ghidra.sleighhome` at Cutter's bundled `rz_ghidra_sleigh` so `arm64e`
-  decompilation works.
+: Ghidra's processor-spec directory, used by the optional Cutter headless
+  path.
 
 **class-dump**
 : Extract Objective-C declarations from a Mach-O or shared-cache image. In

@@ -85,3 +85,8 @@ ghidra.*
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Zword local analysis stores
+.zword/
+**/.zword/
+*.zword
