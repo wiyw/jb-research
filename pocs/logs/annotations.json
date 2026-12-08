@@ -1,0 +1,42 @@
+{
+  "cm.rpu": {
+    "note": "Crash was an ABI mismatch: the Cinder27 runner passed a raw UnsafePointer buffer while the in-process CMGetDMVersionLevelFromRPU signature takes a single CFDataRef. Runners.rpuParse in this repo was corrected to pass CFData, so the module now re-parses and honestly reports (parse returned 0, no crash).",
+    "from_run": "run-20261205-141311.jsonl"
+  },
+  "cm.rpu.sweep": {
+    "note": "Same ABI mismatch as cm.rpu. Corrected source now sweeps cleanly (scan complete, no crash).",
+    "from_run": "run-20261205-141311.jsonl"
+  },
+  "cs.icc": {
+    "note": "New local probe for CVE-2026-86988 (ColorSync). Five tag-table variants (declared counts up to 65535, offsets/sizes far outside the profile) all returned nil without crashing; honest negative on this seed.",
+    "from_run": "run-20261205-143345.jsonl"
+  },
+  "ave.ntl": {
+    "note": "On this iPhone17,3 / iOS 27.0.1 target the HEVC session accepted NumberOfTemporalLayers 1 and 7 but refused 0, 8, 64, 1024, 16462 and 16463 with -12900; EncoderUsage=1 was accepted and RCMode=20 was refused. The >7 clamp that 27.2 is credited with is already enforced here, so the fire path would return -12900 rather than panic. This differs from the upstream iPhone19,7 result and is a target/encoder-configuration question, not a contradiction of the advisory.",
+    "from_run": "run-20261207-154050.jsonl"
+  },
+  "lp.heic": {
+    "note": "The container was built (713 B, HEIC) with frame 0 at 256x16 and frame 1 at 256x48. Frame 0's pool is 16,384 B (stride 1024); drawing frame 1 clears 49,152 B, i.e. 32,768 B past the pool. This is the pool-accounting half of 112621; the transcode path is the separate fire module and was not run.",
+    "from_run": "run-20261207-154050.jsonl"
+  },
+  "kern.ipc.lifecycle": {
+    "note": "Single-threaded lifecycle completed: receive right and send right were created, the DEAD_NAME notification request returned -300, send to the dead name returned MACH_SEND_INVALID_DEST, and the numeric name was not reused. As with the 12,288-registration sweep, the request table is never armed on this platform, so 112507 is not reachable from an unentitled app.",
+    "from_run": "run-20261207-154050.jsonl"
+  },
+  "sc.dynamicstore": {
+    "note": "The VM has no Wi-Fi (en0 is a 192.168.64.x NAT interface), so en0/AirPort and SSID_STR are absent while CNCopyCurrentNetworkInfo returns nil. The same unentitled process still read the service IPv4 ARPResolvedHardwareAddress (router MAC fe:b2:14:87:65:65), Global/DNS, Bluetooth powered state and the personal-hotspot dictionary. That is a partial positive for 84636: the router-MAC/config surface is exposed, the SSID half could not be exercised here.",
+    "from_run": "run-20261207-154050.jsonl"
+  },
+  "kern.ipc": {
+    "note": "The upstream armed counter shows 0 successful notification registrations out of 12,288 (all -300, MIG_TYPE_ERROR), with 6,144 allocations/teardowns and 3,072 MACH_SEND_INVALID_DEST receipts. This retracts the earlier 'survived the race' reading: the request table is never armed, so 112507 is not reachable from an unentitled app on this target.",
+    "from_run": "run-20261207-154417.jsonl"
+  },
+  "lp.heic.fire": {
+    "note": "Confirmed on iPhone17,3 / iOS 27.0.1: the fire module died about 3 s after start with EXC_BAD_ACCESS (SIGSEGV, KERN_INVALID_ADDRESS at 0x0000000a9de60000). The faulting stack is __bzero -> CGBlt_fillBytes -> argb32_mark -> RIPLayerBltShape -> ripc_Render -> ripc_DrawRects -> CGContextFillRects -> CGContextFillRect -> CGContextClearRect -> -[LPAnimatedImageTranscoder encodeNextFrame]. That is the 48-row clear into the 16-row pool measured by lp.heic (32,768 B past the end). In-process crash only; the kernel stayed up. 27.2 patch (decompiled /tmp/lp2701 vs /tmp/lp272): -[LPAnimatedImageTranscoder encodeNextFrame] now only builds the CGBitmapContext and draws when the frame index is 0; later frames log `LPAnimatedImageTranscoder<%d>: failed, frame %zu is %gx%g, but the first frame is %gx%g` and return before drawing. 27.0.1 has no frame-index guard and draws the 48-row frame into the 16-row pool.",
+    "from_run": "run-20261207-160408.jsonl"
+  },
+  "ave.ntl.fire": {
+    "note": "Ran on iPhone17,3 / iOS 27.0.1: NumberOfTemporalLayers=16463 was refused with -12900 before any frame was submitted, so the fire path returned without encoding and the kernel stayed up. This confirms the >7 clamp seen by ave.ntl on this target; 112705 is not triggerable here, unlike the upstream iPhone19,7 report.",
+    "from_run": "run-20261207-160444.jsonl"
+  }
+}

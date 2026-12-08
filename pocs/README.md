@@ -1,16 +1,43 @@
-# Public PoCs (third-party, vendored)
+# Public PoCs (third-party, flattened from Cinder27)
 
 This directory imports public proof-of-concept code so it can be studied and run
 against the local iOS 27.0.1 (`24A446`) test VM. Nothing here is written by this
 repository's authors unless a file says so.
 
+## Source note
+
+The PoC code, device harness, automation, logs, seeds, tools, and upstream
+reference docs in this directory were imported from **Cinder27** and flattened
+from `pocs/cinder27/` into this directory on 2026-12-07; CVE sources and writeups
+now live under `pocs/cves/`. The per-CVE and per-module `*.md` writeups and
+`INDEX.md` are local to this repository. The upstream index is preserved as
+[CINDER27-README.md](CINDER27-README.md); the import record and hashes are in
+[PROVENANCE.md](PROVENANCE.md).
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `cves/CVE-<id>/` | Standalone C trigger, Swift harness source, and seed builder for one CVE |
+| `cves/CVE-<id>.md` | Local writeup for that CVE (result, crash, source notes) |
+| `<module>/` | Code for a module without a CVE number (tools, probes, baselines) |
+| `<module>.md` | Local writeup for that module |
+| `Sources/`, `scripts/`, `Resources/`, `Info.plist` | The Cinder27 app harness and build scripts |
+| `automation/` | Module list, writeup/coverage generators, external-PoC links |
+| `logs/` | Device sweep results, crash reports, `VALIDATION.md`, annotations |
+| `docs/`, `tools/` | Upstream Cinder27 reference notes and helper scripts |
+| `INDEX.md` | Generated index of all writeups |
+
+`docs/` here is upstream Cinder27 reference material; the repository's own
+research docs are in [`../docs/`](../docs/).
+
 ## Cinder27
 
 - Source: <https://git.jbjflab.top/admin/cinder27>
 - Author/owner: `admin` / `JBJF` (commit author)
-- Commit: `7949c7ce9fab8139e961058d8ddd60b2bae47a09` (2026-10-29)
-- Imported: 2026-12-05, archive SHA-256
-  `ee73dceab27048c3195b0dac65c2f10ca73ae31888af9601c6770cf6d3605c01`
+- Base commit: `7949c7ce9fab8139e961058d8ddd60b2bae47a09` (2026-10-29)
+- Updated snapshot: `fc17f7af7d88add68afd265883956504453e52f8` (2026-10-31)
+- Imported: 2026-12-05; updated 2026-12-07
 - License: **none declared upstream.** The files are reproduced here verbatim
   with attribution for local security research, at the repository owner's
   request. If you are the author and want them removed or relicensed, open an
@@ -18,15 +45,16 @@ repository's authors unless a file says so.
 
 Cinder27 is an iOS 17.0–27.1 vulnerability-verification lab whose primary target
 is iOS 27.0.1 / `24A446` (the build in this repo and in the test VM). It ships
-31 per-CVE folders, each with a standalone C trigger, a Swift version for the
-app harness, and (for some) a Python seed builder. The C twins build against
-public Apple frameworks and can be run on a host; the Swift versions run inside
-the bundled `Cinder27.app` harness on a device.
+34 CVE folders and 11 no-CVE module folders, each with a standalone C trigger
+where applicable, a Swift version for the app harness, and (for some) a Python
+seed builder. The C twins build against public Apple frameworks and can be run
+on a host; the Swift versions run inside the bundled `Cinder27.app` harness on a
+device.
 
-See `cinder27/PROVENANCE.md` for the import record and
-`cinder27/README.md` for the upstream index and build instructions.
+## CVEs covered
 
-### CVEs covered (all present in `public-cves.json`)
+The generated [`INDEX.md`](INDEX.md) and the per-CVE writeups are authoritative.
+The main upstream set:
 
 | CVE | Component | Bug class (upstream) |
 | --- | --- | --- |
@@ -43,6 +71,7 @@ See `cinder27/PROVENANCE.md` for the import record and
 | CVE-2026-112610 | CoreGraphics | PDF CMap `/UseCMap` recursion OOB write |
 | CVE-2026-112611 | CoreGraphics | Type-5 shading stack overflow (OOB write) |
 | CVE-2026-112619 | Calendar | attachment unzip containment (OOB write) |
+| CVE-2026-112621 | LinkPresentation | animated HEIC frame size mismatch (OOB write) |
 | CVE-2026-112625 | ImageIO | KTX2 dimension/level arithmetic overflow |
 | CVE-2026-112627 | ImageIO | BC7 texture mip truncation (OOB read) |
 | CVE-2026-112629 | ImageIO | GPS IFD value offset OOB read |
@@ -56,18 +85,21 @@ See `cinder27/PROVENANCE.md` for the import record and
 | CVE-2026-112683 | FontParser | CFF Type2 charstring operand stack overflow (OOB write) |
 | CVE-2026-112688 | CoreMedia | Dolby Vision RPU metadata block array overrun (OOB write) |
 | CVE-2026-112696 | Apple Neural Engine | ANE kernel interface reachability (OOB write) |
+| CVE-2026-112705 | AVEVideoEncoder | `NumberOfTemporalLayers` overflow (kernel OOB write) |
 | CVE-2026-112706 | CoreMedia | bytestream XPC cross-sandbox fd acquisition |
 | CVE-2026-113907 | CoreAudio | AVHaptic custom audio event format validation (OOB write) |
 | CVE-2026-113910 | Compression | decmpfs chunked decompression kernel heap disclosure |
 | CVE-2026-113912 | CoreAudio | MPEG-D DRC downmix matrix coefficient validation (OOB read) |
 | CVE-2026-65385 | IOKit | IOHIDEventAppendEvent short-heap OOB write |
+| CVE-2026-84636 | SystemConfiguration | SSID/router MAC without entitlement (not in the 27.2 advisory) |
+| CVE-2026-86988 | ColorSync | ICC profile probe (`cs.icc`) |
 
 ## Running a C twin on the host (macOS)
 
 The C files are self-contained. Example:
 
 ```sh
-cd pocs/cinder27/CVE-2026-112488
+cd pocs/cves/CVE-2026-112488
 clang -O2 -o cve-2026-112488 CVE-2026-112488.c \
   -framework ImageIO -framework CoreGraphics -framework CoreFoundation
 ./cve-2026-112488
@@ -80,23 +112,26 @@ decode result.
 
 Build the harness for the device, then install the unsigned IPA into the VM
 with `vphone-launchpad-cli` (`apps.install` bypasses installd). The app must be
-signed for the guest; see the upstream `scripts/build-device.sh` and the
+signed for the guest; see `pocs/scripts/build-device.sh` and the
 `vphone-guest-control` skill. Do not run these against a device you do not own.
 
-## Validation on the local test VM (2026-12-05)
+## Validation
 
-Harness: built from this tree with the Xcode 27.2 iPhoneOS SDK, packaged as an
-unsigned IPA, installed with `apps.install`, launched on the vphone machine
-`test` (iPhone17,3, iOS 27.0.1 `24A446`, bundle 2.17.1).
+The current 58-module sweep is `logs/run-20261207-161419.jsonl`; all rows are in
+[`logs/VALIDATION.md`](logs/VALIDATION.md) and `logs/validation-latest.json`.
+Highlights:
 
-| CVE | Module | Result |
-| --- | --- | --- |
-| CVE-2026-112611 | `cg.shading` (Type-5 shading) | **Crash confirmed.** `EXC_BAD_ACCESS` / `SIGSEGV`, `KERN_INVALID_ADDRESS at 0x3ff000000000001c`, faulting frame `CoreGraphics cg_shading_type5_draw + 1856`, reached via `CGShadingDrawInContextDelegate` → `ripc_DrawShading` → `op_sh` → `CGPDFScannerScan` → `CGContextDrawPDFPage` → `Runners.renderPDF`. The fault address matches the upstream prediction (`0x3ff000000000001c`). |
-| CVE-2026-112488 | `iio.tiff.direntry` (TIFF direntry wrap) | Ran, no crash: `allocation path triggered`, `decode survived · frames 0 · size 0×0`. ImageIO refused the truncated TIFF before the conversion loop on this build. |
+- `cg.shading` / `cg.shading.sweep` (CVE-2026-112611) still crash in
+  `cg_shading_type5_draw` / `RenderTriangleMesh`.
+- `lp.heic.fire` (CVE-2026-112621) crashes in `__bzero` via
+  `CGBlt_fillBytes` and `CGContextClearRect`, reached from
+  `-[LPAnimatedImageTranscoder encodeNextFrame]`.
+- `ave.ntl.fire` (CVE-2026-112705) returns cleanly: `NumberOfTemporalLayers=16463`
+  is refused with `-12900`, so this target is not triggerable.
+- `sc.dynamicstore` (CVE-2026-84636) reads router MAC, DNS, Bluetooth, and
+  hotspot state without an entitlement, but has no Wi-Fi SSID in the VM.
 
-Crash report (not tracked, contains device-specific data):
-`/var/mobile/Library/Logs/CrashReporter/Cinder27-2026-12-05-135518.ips` on the
-guest.
+Crash reports are in `logs/crashes/`.
 
 ## Scope note
 

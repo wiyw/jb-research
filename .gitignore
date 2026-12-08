@@ -34,6 +34,8 @@
 *.i*86
 *.x86_64
 *.hex
+!pocs/tool.hex/
+!pocs/tool.hex/**
 
 # Analysis reports use .app/.appex bundle paths, so do not ignore *.app
 
@@ -59,10 +61,10 @@ dkms.conf
 27.0.1/data
 27.2/data
 
-# Cinder27 build outputs (regenerate with scripts/build-device.sh)
-pocs/cinder27/build/
-pocs/cinder27/dist/
-pocs/cinder27/seeds/
+# Cinder27 build outputs (regenerate with pocs/scripts/build-device.sh)
+pocs/build/
+pocs/dist/
+pocs/seeds/
 
 # Local-only reverse-engineering artifacts.
 # These contain Apple binaries or code derived from them and are never
@@ -79,3 +81,7 @@ ghidra.*
 
 # DS_Store
 .DS_Store
+
+# Python bytecode
+__pycache__/
+*.pyc

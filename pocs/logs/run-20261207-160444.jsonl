@@ -1,0 +1,1 @@
+{"module":"ave.ntl.fire","cve":"CVE-2026-112705","tier":1,"component":"AppleAVE2 · NTL OOB write (fire)","verdict":"completed","failed":false,"elapsed_ms":37,"headline":"NTL refused -12900 — fixed build","crash_report":"","crash_file":"","exception":"","codes":"","frame0":"","frame1":"","at":"2026-12-08T00:04:52Z"}

@@ -1,0 +1,61 @@
+{
+  "CVE-2026-112611": {
+    "pocs": [
+      {
+        "repo": "Ping-2o/CVE-2026-112611-cg-shading",
+        "url": "https://github.com/Ping-2o/CVE-2026-112611-cg-shading",
+        "license": "none declared",
+        "note": "Independent 27.0 vs 27.2 CoreGraphics diff plus an on-device 7-line PDF crash for the Type-5 shading path."
+      }
+    ]
+  },
+  "CVE-2026-112621": {
+    "pocs": [
+      {
+        "repo": "Xplo8E/CVE-2026-112621-oob-write-poc",
+        "url": "https://github.com/Xplo8E/CVE-2026-112621-oob-write-poc",
+        "license": "GPL-3.0",
+        "note": "`gen_heic.m` builds a two-frame HEIC; `index.html` is the link-preview delivery page."
+      }
+    ]
+  },
+  "CVE-2026-112705": {
+    "pocs": [
+      {
+        "repo": "MchinaMd57764/AVETemporalPoC-CVE-2026-112705",
+        "url": "https://github.com/MchinaMd57764/AVETemporalPoC-CVE-2026-112705",
+        "license": "none declared",
+        "note": "Xcode project that sets `NumberOfTemporalLayers` and submits a frame; includes panic-evidence `.ips` files."
+      },
+      {
+        "repo": "Lak453/CVE-2026-112705-poc",
+        "url": "https://github.com/Lak453/CVE-2026-112705-poc",
+        "license": "none declared",
+        "note": "Second public reproduction of the same AppleAVE2 property path."
+      }
+    ]
+  },
+  "CVE-2026-112706": {
+    "pocs": [
+      {
+        "repo": "MchinaMd57764/CVE-2026-112706-CoreMedia-fd-leak",
+        "url": "https://github.com/MchinaMd57764/CVE-2026-112706-CoreMedia-fd-leak",
+        "license": "none declared",
+        "note": "CoreMedia bytestream XPC proof that receives live file descriptors across the sandbox."
+      }
+    ]
+  },
+  "CVE-2026-84636": {
+    "title": "SystemConfiguration",
+    "impact": "An app may be able to read the current Wi-Fi SSID and router MAC without the Wi-Fi information entitlement",
+    "description": "An information disclosure issue addressed with improved entitlement checks. This CVE is not in the iOS 27.2 advisory set used by this repository.",
+    "pocs": [
+      {
+        "repo": "speedyfriend433/CVE-2026-84636-PoC",
+        "url": "https://github.com/speedyfriend433/CVE-2026-84636-PoC",
+        "license": "MIT",
+        "note": "`poc.m` reads `State:/Network/Interface/en0/AirPort` and the service IPv4 ARP entry from configd's dynamic store."
+      }
+    ]
+  }
+}

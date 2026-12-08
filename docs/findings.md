@@ -124,7 +124,7 @@ decompilation. Their section-level changes are in the generated
 
 ## Public PoC validation (2026-12-05)
 
-The vendored Cinder27 lab (`pocs/cinder27/`, third-party; see
+The vendored Cinder27 lab (`pocs/`, third-party; see
 `pocs/README.md`) was built for the device and run on the local vphone machine
 `test` (iPhone17,3, iOS 27.0.1 `24A446`).
 

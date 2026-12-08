@@ -53,9 +53,9 @@ MD5/SHA of the pushed file is checked. `files.write` caps at 1 MiB.
 ## Reproducing
 
 ```sh
-bash scripts/build-device.sh        # stock
-AUTOMATION=1 bash scripts/build-device.sh   # outcome-instrumented
-bash scripts/sweep-device.sh        # full sweep, logs to pocs/cinder27/logs
-python3 automation/summarize.py logs
-python3 automation/coverage.py
+bash pocs/scripts/build-device.sh        # stock
+AUTOMATION=1 bash pocs/scripts/build-device.sh   # outcome-instrumented
+bash pocs/scripts/sweep-device.sh        # full sweep, logs to pocs/logs
+python3 pocs/automation/summarize.py pocs/logs
+python3 pocs/automation/coverage.py
 ```

@@ -5,7 +5,7 @@
 
 ## What is (and is not) tracked
 - Tracked: `README.md`, `docs/`, `scripts/`, `pocs/`, `analysis/` (`ipsw diff` text reports), `27.{0.1,2}/checksums.txt.sha1`, `LICENSE`, `.gitignore`, `AGENTS.md`.
-- `pocs/cinder27/` is third-party PoC source (no upstream license; see `pocs/README.md` and `pocs/cinder27/PROVENANCE.md`). Do not compile or run it on a device you do not own.
+- `pocs/` contains third-party Cinder27 PoC source (no upstream license; see `pocs/README.md` and `pocs/PROVENANCE.md`). Do not compile or run it on a device you do not own.
 - NOT tracked (gitignored, never commit): `27.*/data/` (IPSWs + dyld caches), `27.*/extracted_dylibs/` (Apple Mach-O binaries), `27.*/decompiled/` (Cutter/rz-ghidra C). These are Apple firmware or derived code and must stay local to avoid redistribution/DMCA issues. `analysis/` is text-only `ipsw diff` output and is tracked.
 - A clone intentionally contains no binaries or decompiled code. `scripts/bootstrap.sh` recreates them.
 
