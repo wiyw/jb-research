@@ -5,6 +5,16 @@ all excluded from git. A fresh clone contains only scripts and documentation.
 Use [`ipsw`](https://blacktop.github.io/ipsw) (blacktop) to download and extract
 everything again, or run `scripts/bootstrap.sh`.
 
+```mermaid
+flowchart LR
+    apple["Apple restore images"] --> ipsw_file["27.x/data<br/>Restore.ipsw"]
+    ipsw_file -->|ipsw extract --dyld| cache["dyld_shared_cache_arm64e"]
+    cache -->|ipsw dyld extract| dylib["27.x/extracted_dylibs"]
+    dylib --> zword["Zword analysis"]
+    ipsw_file --> diff["ipsw diff"]
+    diff --> report["analysis/ (local)"]
+```
+
 ## Install the tooling
 
 ```sh

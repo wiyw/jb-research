@@ -4,6 +4,14 @@ Cutter is **not** part of the primary analysis workflow. Use
 [Zword](zword.md) for headless decompilation, indexing, and CVE triage. This
 page covers visual inspection only.
 
+```mermaid
+flowchart LR
+    bin["Extracted dylib"] --> open["scripts/open-cutter.sh"]
+    open --> gui["Cutter GUI"]
+    gui --> project["Local Cutter/rizin project"]
+    bin --> zword["Zword CLI / MCP<br/>(primary headless)"]
+```
+
 ## Install
 
 ```sh

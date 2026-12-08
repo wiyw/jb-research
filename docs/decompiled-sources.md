@@ -10,6 +10,15 @@ scripts/zword-decompile.sh 27.2/extracted_dylibs/CoreGraphics \
   -o 27.2/decompiled/CoreGraphics.tsv
 ```
 
+```mermaid
+flowchart LR
+    bin["Extracted dylib or dyld cache image"] --> sweep["zword sweep-export"]
+    sweep --> tsv["27.x/decompiled/*.tsv"]
+    tsv --> rows["address | status | base64 pseudocode | JSON"]
+    rows --> search["Zword find-function / find-string / callers"]
+    bin --> single["zword decompile --text"]
+```
+
 ## What the export contains
 
 `zword sweep-export` writes one TSV row per function:

@@ -2,10 +2,40 @@ name: lint
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 jobs:
-  lint:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      scripts: ${{ steps.filter.outputs.scripts }}
+      docs: ${{ steps.filter.outputs.docs }}
+      pocs: ${{ steps.filter.outputs.pocs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            scripts:
+              - 'scripts/**'
+              - 'Makefile'
+              - '.github/workflows/**'
+            docs:
+              - 'docs/**'
+              - '*.md'
+            pocs:
+              - 'pocs/**'
+              - 'public-cves.json'
+
+  check:
+    needs: changes
+    if: needs.changes.outputs.scripts == 'true' || needs.changes.outputs.docs == 'true' || needs.changes.outputs.pocs == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,11 +46,28 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y shellcheck
-      - name: Shellcheck scripts
-        run: git ls-files -z 'scripts/*.sh' | xargs -0 shellcheck -e SC1091
-      - name: Validate JSON
+      - name: Run repository checks
+        run: make check
+
+  ci-status:
+    if: always()
+    needs:
+      - changes
+      - check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify required jobs
         run: |
-          python3 -m json.tool public-cves.json >/dev/null
-          python3 -m json.tool pocs/automation/external-pocs.json >/dev/null
-      - name: Check relative links
-        run: python3 scripts/check-links.py README.md docs/*.md
+          echo "changes: ${{ needs.changes.result }}"
+          echo "check:   ${{ needs.check.result }}"
+          if [ "${{ needs.changes.result }}" != "success" ]; then
+            echo "changes job did not succeed" >&2
+            exit 1
+          fi
+          case "${{ needs.check.result }}" in
+            success|skipped) ;;
+            *)
+              echo "check job did not succeed or skip cleanly" >&2
+              exit 1
+              ;;
+          esac

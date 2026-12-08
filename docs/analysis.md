@@ -15,6 +15,17 @@ ipsw diff \
 
 The download and extraction steps are in [firmware.md](firmware.md).
 
+```mermaid
+flowchart LR
+    old["27.0.1 IPSW"] --> diff["ipsw diff --fw"]
+    new["27.2 IPSW"] --> diff
+    diff --> summary["analysis/.../README.md"]
+    diff --> kexts["KEXTS/"]
+    diff --> machos["MACHOS/"]
+    diff --> dylibs["DYLIBS/"]
+    summary --> findings["docs/findings.md"]
+```
+
 ## Layout
 
 ```
