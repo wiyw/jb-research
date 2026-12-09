@@ -9,80 +9,51 @@ fi
 CINDER27_URL="${CINDER27_URL:-https://git.jbjflab.top/admin/cinder27.git}"
 CINDER27_COMMIT="${CINDER27_COMMIT:-}"
 POCS_ROOT="${POCS_ROOT:-$REPO_ROOT/pocs}"
-SRC="${CINDER27_SRC:-$POCS_ROOT/.cinder27-src}"
+EXTERNAL="$POCS_ROOT/external"
 
 need git
-mkdir -p "$POCS_ROOT"
+mkdir -p "$EXTERNAL"
 
-if [ -d "$SRC/.git" ]; then
-  git -C "$SRC" remote set-url origin "$CINDER27_URL"
-  git -C "$SRC" fetch --tags --prune origin
-else
-  git clone "$CINDER27_URL" "$SRC"
-fi
+REPOS=(
+  "cinder27|$CINDER27_URL|$CINDER27_COMMIT"
+  "kimi-iosurface-uaf|https://github.com/Kimi-2011/ios27-iosurface-uaf|"
+  "rust505-112477|https://github.com/Rust505/CVE-2026-112477|"
+  "israce-probe|https://github.com/sparticle62ops/israce-probe|"
+  "tims-cooked|https://github.com/ramonburf/Tims-Cooked|"
+  "skvlent-ios27|https://github.com/SKVLENT/iOS27-Research-Exploits|"
+  "mac-xk-kernel-primitives|https://github.com/Mac-XK/iOS27-Kernel-Primitives|"
+  "7331-27-soon-tm|https://github.com/7331/27-soon-tm|"
+  "arch-patch-analysis|https://github.com/Arch087146/iOS-27.0.1-27.2-jailbreak-patch-analysis|"
+  "sptm-research|https://github.com/IvanIVGrozny/iOS27.0.1-SPTM-Research|"
+  "liter8|https://github.com/Xplo8E/Liter8|"
+)
 
-if [ -n "$CINDER27_COMMIT" ]; then
-  git -C "$SRC" checkout --detach "$CINDER27_COMMIT"
-else
-  branch="$(git -C "$SRC" symbolic-ref --quiet --short HEAD 2>/dev/null || echo main)"
-  git -C "$SRC" checkout "$branch"
-  git -C "$SRC" pull --ff-only
-fi
-
-copy_dir() {
-  src="$SRC/$1"
-  dest="$POCS_ROOT/$2"
-  if [ ! -d "$src" ]; then
-    warn "upstream has no $1; skipping"
-    return 0
-  fi
-  mkdir -p "$dest"
-  if command -v rsync >/dev/null 2>&1; then
-    rsync -a --delete "$src/" "$dest/"
+for entry in "${REPOS[@]}"; do
+  IFS='|' read -r name url pin <<<"$entry"
+  dest="$EXTERNAL/$name"
+  if [ -d "$dest/.git" ]; then
+    git -C "$dest" remote set-url origin "$url"
+    git -C "$dest" fetch --tags --prune origin
   else
-    cp -R "$src/." "$dest/"
+    if [ -e "$dest" ]; then
+      die "$dest exists but is not a git checkout"
+    fi
+    git clone "$url" "$dest"
   fi
-}
 
-copy_file() {
-  src="$SRC/$1"
-  dest="$POCS_ROOT/$2"
-  if [ ! -f "$src" ]; then
-    warn "upstream has no $1; skipping"
-    return 0
-  fi
-  mkdir -p "$(dirname "$dest")"
-  cp -f "$src" "$dest"
-}
-
-for src in "$SRC"/CVE-*/; do
-  [ -d "$src" ] || continue
-  name="$(basename "$src")"
-  dest="$POCS_ROOT/cves/$name"
-  mkdir -p "$dest"
-  if command -v rsync >/dev/null 2>&1; then
-    rsync -a --delete "$src/" "$dest/"
+  if [ -n "$pin" ]; then
+    git -C "$dest" checkout --detach "$pin"
   else
-    cp -R "$src/." "$dest/"
+    git -C "$dest" remote set-head origin --auto >/dev/null 2>&1 || true
+    branch="$(git -C "$dest" symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || true)"
+    branch="${branch#origin/}"
+    if [ -z "$branch" ]; then
+      branch="$(git -C "$dest" symbolic-ref --quiet --short HEAD 2>/dev/null || echo main)"
+    fi
+    git -C "$dest" checkout "$branch"
+    git -C "$dest" pull --ff-only origin "$branch"
   fi
+  log "Fetched $name into $dest"
 done
 
-for src in "$SRC"/*/; do
-  name="$(basename "$src")"
-  case "$name" in
-    CVE-*|.git|Sources|scripts|Resources|docs|tools|automation|logs|writeups|build|dist|seeds)
-      continue
-      ;;
-  esac
-  copy_dir "$name" "$name"
-done
-
-copy_dir Sources Sources
-copy_dir scripts scripts
-copy_dir Resources Resources
-copy_dir docs docs
-copy_dir tools tools
-copy_file Info.plist Info.plist
-copy_file README.md CINDER27-README.md
-
-log "Cinder27 sources restored under $POCS_ROOT (gitignored paths)"
+log "External PoC repositories are under $EXTERNAL"

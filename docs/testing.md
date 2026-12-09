@@ -12,7 +12,7 @@ sequenceDiagram
     participant LP as vphone-launchpad
     participant Guest as iOS guest
     participant Harness as Cinder27 harness
-    participant Logs as pocs/logs
+    participant Logs as research/logs
 
     Host->>Host: zword-mcp setup
     Host->>LP: setup + Host Setup
@@ -56,8 +56,8 @@ scripts/bootstrap.sh
 The upstream Cinder27 harness must be fetched first.
 
 ```sh
-bash pocs/scripts/build-device.sh          # stock IPA
-AUTOMATION=1 bash pocs/scripts/build-device.sh  # outcome-instrumented IPA
+bash pocs/external/cinder27/scripts/build-device.sh          # stock IPA
+AUTOMATION=1 bash pocs/external/cinder27/scripts/build-device.sh  # outcome-instrumented IPA
 ```
 
 Outputs go to `pocs/dist/` (gitignored).
@@ -78,22 +78,22 @@ Then open Irisin, add the OwnGoal Packages repository
 Run the sweep:
 
 ```sh
-MACHINE=test bash pocs/scripts/sweep-device.sh
+LOGDIR=research/logs MACHINE=test bash pocs/external/cinder27/scripts/sweep-device.sh
 ```
 
 The sweep installs the automation IPA, sets the autorun environment, runs each
 module, and writes:
 
-- `pocs/logs/run-<stamp>.jsonl`
-- `pocs/logs/crashes/<module>__<stamp>.ips`
-- `pocs/logs/VALIDATION.md`
-- `pocs/logs/validation-latest.json`
+- `research/logs/run-<stamp>.jsonl`
+- `research/logs/crashes/<module>__<stamp>.ips`
+- `research/logs/VALIDATION.md`
+- `research/logs/validation-latest.json`
 
 To run one module, make a one-line TSV and pass it as `MODULES`:
 
 ```sh
 printf 'lp.heic\tCVE-2026-112621\t3\tLinkPresentation\n' > /tmp/one-module.tsv
-MODULES=/tmp/one-module.tsv MACHINE=test bash pocs/scripts/sweep-device.sh
+MODULES=/tmp/one-module.tsv LOGDIR=research/logs MACHINE=test bash pocs/external/cinder27/scripts/sweep-device.sh
 ```
 
 Fire modules (`lp.heic.fire`, `ave.ntl.fire`) intentionally crash or exercise a
@@ -102,11 +102,11 @@ dangerous path. Run them only on a device you own.
 ## 4. Summarize and map coverage
 
 ```sh
-python3 pocs/automation/summarize.py pocs/logs
-python3 pocs/automation/coverage.py
+python3 research/automation/summarize.py research/logs
+python3 research/automation/coverage.py
 ```
 
-This refreshes `pocs/logs/VALIDATION.md`, `pocs/logs/validation-latest.json`,
+This refreshes `research/logs/VALIDATION.md`, `research/logs/validation-latest.json`,
 and `docs/cve-coverage.md`.
 
 ## 5. Decompile and inspect
@@ -138,7 +138,7 @@ scripts/open-cutter.sh 27.2/extracted_dylibs/ImageIO
 ## Expected results
 
 The current 58-module validation baseline is
-`pocs/logs/run-20261207-161419.jsonl`: 53 completed, 5 died. The expected
+`research/logs/run-20261207-161419.jsonl`: 53 completed, 5 died. The expected
 crashing modules are `cg.shading`, `cg.shading.sweep`, `arc.iso`,
 `arc.iso.stress`, and `lp.heic.fire`; `ave.ntl.fire` completes with a `-12900`
 refusal on this target.

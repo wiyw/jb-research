@@ -4,10 +4,10 @@
 - Research/tooling repo for `iPhone17,3` iOS 27.0.1 (`24A446`) vs 27.2 (`24B119`): scripts, docs, firmware checksums, diff reports, and a local analysis workflow. No build or test suite; `scripts/check.sh` and a lightweight GitHub Actions lint workflow cover repository hygiene.
 
 ## What is (and is not) tracked
-- Tracked: `README.md`, `AGENTS.md`, `docs/`, `scripts/`, `pocs/` (local research layer), `LICENSE`, `THIRD_PARTY_NOTICES.md`, `Makefile`, `versions.env`, `.github/`, `.gitignore`.
-- `pocs/` contains the local Cinder27 research layer (writeups, `INDEX.md`, automation, logs). Upstream Cinder27 source is not redistributed; fetch it with `scripts/fetch-pocs.sh` (no upstream license; see `pocs/README.md` and `pocs/PROVENANCE.md`). Do not compile or run it on a device you do not own.
+- Tracked: `README.md`, `AGENTS.md`, `docs/`, `scripts/`, `pocs/` (original PoCs and fetch metadata), `research/` (writeups, automation, logs), `LICENSE`, `THIRD_PARTY_NOTICES.md`, `Makefile`, `versions.env`, `.github/`, `.gitignore`.
+- `pocs/` contains PoC code only: `pocs/original/` (this repository's AGPL-3.0 PoCs) and `pocs/external/` (third-party repositories fetched locally). The Cinder27 research layer (writeups, `INDEX.md`, automation, logs) lives in `research/`. Upstream Cinder27 source is not redistributed; fetch it with `scripts/fetch-pocs.sh` (no upstream license; see `pocs/README.md` and `pocs/external/PROVENANCE.md`). Do not compile or run it on a device you do not own.
 - NOT tracked (gitignored, never commit): `27.*/data/` (IPSWs + dyld caches), `27.*/extracted_dylibs/` (Apple Mach-O binaries), `27.*/decompiled/` (Zword pseudocode exports), `27.*/.zword/` and `**/.zword/` (Zword stores), and `analysis/` (text-only `ipsw diff` reports). These are Apple firmware, derived code, or local analysis state and must stay local to avoid redistribution/DMCA issues.
-- The fetched Cinder27 tree (`pocs/cves/CVE-*/*`, module folders, `Sources/`, `scripts/`, `Resources/`, `docs/`, `tools/`, `Info.plist`, `CINDER27-README.md`) is also gitignored and must never be committed; restore it with `scripts/fetch-pocs.sh`.
+- Fetched repositories under `pocs/external/*/` (Cinder27 and the other public research projects) are gitignored and must never be committed; restore them with `scripts/fetch-pocs.sh`.
 - A clone intentionally contains no binaries or decompiled code. `scripts/bootstrap.sh` recreates them.
 
 ## Source of truth
@@ -49,6 +49,6 @@ Underlying commands:
 - Extracted dylibs keep their shared-cache addresses.
 - `.gitignore` intentionally ignores `27.0.1/`, `27.2/`, `**/.zword/`, the fetched Cinder27 paths under `pocs/`, `analysis/`, `tmp/`, `vphone/`, `.DS_Store`, and legacy `ghidra.*`. Keep generated analysis local; do not add binaries or decompiled C to `docs/`.
 - Cinder27 has no upstream license. Do not relicense fetched upstream files; only local additions under `pocs/` are AGPL-3.0.
-- CI runs on `ubuntu-latest` and must not require Apple Silicon, IPSWs, Zword, or Cutter. Keep `scripts/check.sh` portable; CI uses `shellcheck scripts/*.sh` and validates `public-cves.json`, `pocs/automation/external-pocs.json`, and relative Markdown links.
+- CI runs on `ubuntu-latest` and must not require Apple Silicon, IPSWs, Zword, or Cutter. Keep `scripts/check.sh` portable; CI uses `shellcheck scripts/*.sh` and validates `public-cves.json`, `research/automation/external-pocs.json`, and relative Markdown links.
 - Older notes may reference Ghidra or a Cutter-first workflow; the current primary workflow is Zword (`docs/zword.md`), with Cutter only for visual inspection.
 - Mermaid static fallbacks are generated. Edit the `mermaid` block in Markdown, then run `scripts/render-mermaid.sh`; do not hand-edit `docs/diagrams/` or the `<details>` marker blocks.

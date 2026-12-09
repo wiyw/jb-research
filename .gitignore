@@ -59,11 +59,6 @@ dkms.conf
 27.0.1/
 27.2/
 
-# Cinder27 build outputs (regenerate with pocs/scripts/build-device.sh)
-pocs/build/
-pocs/dist/
-pocs/seeds/
-
 # Local-only reverse-engineering artifacts.
 # These contain Apple binaries or code derived from them and are never
 # committed. Regenerate them with scripts/bootstrap.sh.
@@ -86,23 +81,5 @@ __pycache__/
 **/.zword/
 *.zword
 
-# Third-party Cinder27 sources (fetch locally with scripts/fetch-pocs.sh)
-pocs/.cinder27-src/
-pocs/Sources/
-pocs/scripts/
-pocs/Resources/
-pocs/docs/
-pocs/tools/
-pocs/Info.plist
-pocs/CINDER27-README.md
-pocs/cves/CVE-*/
-pocs/arc.rr/
-pocs/kern.baseline/
-pocs/probe.privset/
-pocs/sbx.toctou/
-pocs/tool.backup/
-pocs/tool.container/
-pocs/tool.hex/
-pocs/tool.macho/
-pocs/tool.paths/
-pocs/tool.zip/
+# Third-party PoC repositories fetched into pocs/external
+pocs/external/*/

@@ -33,7 +33,7 @@ while IFS= read -r -d '' file; do
 done < <(git ls-files -z -- '*.py')
 
 echo "==> JSON"
-for file in public-cves.json pocs/automation/external-pocs.json; do
+for file in public-cves.json research/automation/external-pocs.json; do
   if [ ! -f "$file" ]; then
     report_fail "missing $file"
     continue

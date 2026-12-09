@@ -15,8 +15,8 @@ committed here. They are fetched locally by `scripts/fetch-pocs.sh` into
 gitignored paths for security research. All rights remain with the upstream
 author.
 
-The local writeups, `pocs/INDEX.md`, automation, and device logs are original
-additions and are covered by this repository's AGPL-3.0 license.
+The local writeups, `research/INDEX.md`, automation, and device logs are
+original additions and are covered by this repository's AGPL-3.0 license.
 
 ## Apple firmware and derived artifacts
 
@@ -30,4 +30,4 @@ property.
 Zword, Cutter/rizin, `ipsw`, and the vphone-launchpad tooling are separate
 projects installed by the user. They are governed by their own licenses.
 
-See `pocs/PROVENANCE.md` for the Cinder27 import record.
+See `pocs/external/PROVENANCE.md` for the Cinder27 import record.

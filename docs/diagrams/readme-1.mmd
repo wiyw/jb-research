@@ -13,12 +13,12 @@ flowchart TD
         ipsw --> dylibs
     end
 
-    subgraph PoCs["Cinder27 research layer"]
+    subgraph PoCs["PoC and research layers"]
         fetch["scripts/fetch-pocs.sh"]
-        upstream["pocs/ upstream tree<br/>(gitignored)"]
+        upstream["pocs/external<br/>(fetched)"]
         harness["vphone harness"]
         sweep["device sweep"]
-        logs["pocs/logs + writeups"]
+        logs["research/logs + writeups"]
         fetch --> upstream --> harness --> sweep --> logs
     end
 
