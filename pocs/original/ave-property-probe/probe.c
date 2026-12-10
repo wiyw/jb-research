@@ -44,7 +44,19 @@ static const Property properties[] = {
     {"NumTemporalLayers", 0},
     {"NumSlices", 0},
     {"MaxNumSlices", 0},
+    {"MCTFStrengthLevel", 0},
+    {"MCTFStrengthLevelNum", 0},
+    {"MCTFStrengthDelta", 0},
+    {"MCTFEnableGating", 0},
+    {"MCTFGatingType", 0},
+    {"MCTFPreFiltAdjType", 0},
+    {"MCTFEnableFeedback", 0},
+    {"MCTFLatencyMode", 0},
+    {"MCTFEdgeCount", 0},
+    {"EnableMCTF", 1},
 };
+
+static CMVideoCodecType gCodec = kCMVideoCodecType_HEVC;
 
 static CFStringRef cfstring(const char *name) {
     return CFStringCreateWithCString(NULL, name, kCFStringEncodingUTF8);
@@ -88,7 +100,7 @@ static void print_readback(VTCompressionSessionRef session, const char *name) {
 static VTCompressionSessionRef new_session(void) {
     VTCompressionSessionRef session = NULL;
     OSStatus status = VTCompressionSessionCreate(
-        kCFAllocatorDefault, 1280, 720, kCMVideoCodecType_HEVC, NULL, NULL, NULL,
+        kCFAllocatorDefault, 1280, 720, gCodec, NULL, NULL, NULL,
         NULL, NULL, &session);
     if (status != noErr) {
         printf("session create=0x%x\n", (unsigned)status);
@@ -103,6 +115,10 @@ static int sweep(void) {
         VTCompressionSessionRef session = new_session();
         if (!session) return 1;
         printf("== %s ==\n", properties[p].name);
+        if (strstr(properties[p].name, "MCTF") && strcmp(properties[p].name, "EnableMCTF") != 0) {
+            printf("  EnableMCTF pre=0x%x\n",
+                   (unsigned)set_boolean(session, "EnableMCTF", 1));
+        }
         for (size_t v = 0; v < sizeof(values) / sizeof(values[0]); v++) {
             int32_t status;
             if (properties[p].boolean) {
@@ -132,7 +148,7 @@ static void encode_callback(void *refcon, void *frame_refcon, OSStatus status,
 static int fire(const char *name, int value) {
     VTCompressionSessionRef session = NULL;
     OSStatus status = VTCompressionSessionCreate(
-        kCFAllocatorDefault, 1280, 720, kCMVideoCodecType_HEVC, NULL, NULL, NULL,
+        kCFAllocatorDefault, 1280, 720, gCodec, NULL, NULL, NULL,
         encode_callback, NULL, &session);
     printf("session create=0x%x\n", (unsigned)status);
     if (status != noErr || !session) return 1;
@@ -140,6 +156,9 @@ static int fire(const char *name, int value) {
     printf("base EncoderUsage=0x%x RCMode=0x%x\n",
            (unsigned)set_number(session, "EncoderUsage", 1),
            (unsigned)set_number(session, "RCMode", 20));
+    if (strstr(name, "MCTF") && strcmp(name, "EnableMCTF") != 0) {
+        printf("base EnableMCTF=0x%x\n", (unsigned)set_boolean(session, "EnableMCTF", 1));
+    }
     int32_t set_status = set_number(session, name, value);
     printf("target %s=%d status=0x%x\n", name, value, (unsigned)set_status);
     if (set_status != noErr) {
@@ -185,12 +204,17 @@ static int fire(const char *name, int value) {
 }
 
 int main(int argc, char **argv) {
-    if (argc == 4 && strcmp(argv[1], "--fire") == 0) {
-        return fire(argv[2], atoi(argv[3]));
+    int arg = 1;
+    if (argc > 1 && strcmp(argv[1], "--av1") == 0) {
+        gCodec = kCMVideoCodecType_AV1;
+        arg = 2;
     }
-    if (argc != 1) {
-        fprintf(stderr, "Usage: %s [--fire PROPERTY VALUE]\n", argv[0]);
-        return 2;
+    if (argc - arg == 3 && strcmp(argv[arg], "--fire") == 0) {
+        return fire(argv[arg + 1], atoi(argv[arg + 2]));
     }
-    return sweep();
+    if (argc == arg) {
+        return sweep();
+    }
+    fprintf(stderr, "Usage: %s [--av1] [--fire PROPERTY VALUE]\n", argv[0]);
+    return 2;
 }

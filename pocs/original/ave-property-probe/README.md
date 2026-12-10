@@ -47,3 +47,8 @@ vphone-launchpad-cli guest rpc test script.eval \
 On the VM, `NumberOfTemporalLayers` accepted `1, 2, 7` and refused `0` and
 `>= 8`. `NumberOfSlices` accepted `1, 2, 7, 8, 16`. Firing
 `NumberOfSlices=16` with four encoded frames completed without a crash.
+
+An AV1 compression session is refused by this VM (`0xffffcd94`), so the
+AV1-specific MCTF fields cannot be reached through the encoder property path.
+Pre-enabling `EnableMCTF` did not make `MCTFStrengthLevel`,
+`MCTFStrengthLevelNum`, or the other MCTF fields accepted.
