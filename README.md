@@ -219,6 +219,10 @@ These are this repository's own AGPL-3.0 code, not Cinder27 material:
 - [IOSurface registration race probe](pocs/original/iosurface-register-race/README.md):
   async selector-17 registration plus lock pressure and teardown. 200 VM
   iterations completed without a panic.
+- [HEVC SPS decode probe](pocs/original/hevc-sps-decode-probe/README.md):
+  decodes a real HEVC slice against deliberately inconsistent SPS dimensions.
+  Sessions were created for six variants, but the decoder callback rejected all
+  of them with `0xffffcd93` and no image; no panic.
 
 ## Reverse engineering with Zword
 

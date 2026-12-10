@@ -43,6 +43,7 @@ none of their code is redistributed here.
 | [LuckyLivio/iOS27-Security-Research](https://github.com/LuckyLivio/iOS27-Security-Research) | iOS 27 security research notes |
 | [SpiwalObsessed/iOS-AI-PoC-Collection](https://github.com/SpiwalObsessed/iOS-AI-PoC-Collection) | IPSW-diff reports and PoC scaffolding |
 | [reyyanbereka2010-dotcom/sptm-dart-diff](https://github.com/reyyanbereka2010-dotcom/sptm-dart-diff) | SPTM/DART diff analysis |
+| [Guigui357/ios27-exploit](https://github.com/Guigui357/ios27-exploit) | Swift shellcode executor with JIT entitlements; not a kernel primitive |
 
 ## Notes
 
