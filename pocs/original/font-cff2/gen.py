@@ -19,20 +19,21 @@ VARIANTS = {
 }
 
 
-def build(path, program, variable=True):
+def build(path, program, variable=True, label="probe"):
     builder = FontBuilder(1000, isTTF=False)
     glyphs = [".notdef", "A"]
     builder.setupGlyphOrder(glyphs)
     builder.setupCharacterMap({65: "A"})
     builder.setupHorizontalMetrics({glyph: (500, 0) for glyph in glyphs})
     builder.setupHorizontalHeader(ascent=800, descent=-200)
+    ps_name = "Probe-" + label
     builder.setupNameTable(
         {
-            "familyName": "Probe",
+            "familyName": "Probe " + label,
             "styleName": "Regular",
-            "uniqueFontIdentifier": "Probe-Regular",
-            "fullName": "Probe Regular",
-            "psName": "Probe-Regular",
+            "uniqueFontIdentifier": ps_name,
+            "fullName": "Probe " + label + " Regular",
+            "psName": ps_name,
             "version": "1.0",
         }
     )
@@ -71,7 +72,7 @@ def main(argv):
     out.mkdir(parents=True, exist_ok=True)
     for name, program in VARIANTS.items():
         path = out / f"{name}.otf"
-        build(path, program, variable=name != "plain")
+        build(path, program, variable=name != "plain", label=name)
         print(path.name)
     return 0
 

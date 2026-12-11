@@ -25,6 +25,9 @@ record.
 | `arch-patch-analysis/` | [Arch087146/iOS-27.0.1-27.2-jailbreak-patch-analysis](https://github.com/Arch087146/iOS-27.0.1-27.2-jailbreak-patch-analysis) | SPTM/TXM/kernel patch analysis |
 | `sptm-research/` | [IvanIVGrozny/iOS27.0.1-SPTM-Research](https://github.com/IvanIVGrozny/iOS27.0.1-SPTM-Research) | SPTM TLB-invalidation race-fix analysis |
 | `liter8/` | [Xplo8E/Liter8](https://github.com/Xplo8E/Liter8) | Tethered iPhone 11 jailbreak with `tfp0` |
+| `machokit/` | [p-x9/MachOKit](https://github.com/p-x9/MachOKit) | Swift Mach-O and dyld-cache parsing library |
+| `worse-query/` | [forcequitOS/worse_query](https://github.com/forcequitOS/worse_query) | App Group container sandbox escape; chain step, not KWR |
+| `airlift/` | [0xjohnnydev/airlift](https://github.com/0xjohnnydev/airlift) | AirTraffic/AFC sandbox escape; chain step, not KWR |
 
 `cinder27-local/` is an ignored legacy working tree kept from the earlier
 flattened layout. It is not fetched or updated by `fetch-pocs.sh`.

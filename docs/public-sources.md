@@ -18,6 +18,9 @@ none of their code is redistributed here.
 | [Arch087146/iOS-27.0.1-27.2-jailbreak-patch-analysis](https://github.com/Arch087146/iOS-27.0.1-27.2-jailbreak-patch-analysis) | SPTM/TXM/kernel patch analysis | Analysis only; no exploit code |
 | [IvanIVGrozny/iOS27.0.1-SPTM-Research](https://github.com/IvanIVGrozny/iOS27.0.1-SPTM-Research) | SPTM TLB-invalidation race fix | Useful bypass context; no working exploit |
 | [Xplo8E/Liter8](https://github.com/Xplo8E/Liter8) | Tethered iOS 27 jailbreak with `tfp0` | Documents kernel R/W, but through iPhone 11 boot-chain patching; not portable to this VM |
+| [p-x9/MachOKit](https://github.com/p-x9/MachOKit) | Swift Mach-O and dyld-cache parser | Useful tooling reference; no kernel primitive |
+| [forcequitOS/worse_query](https://github.com/forcequitOS/worse_query) | App Group container sandbox escape | Chain step only; no kernel R/W |
+| [0xjohnnydev/airlift](https://github.com/0xjohnnydev/airlift) | AirTraffic/AFC sandbox escape | Chain step only; no kernel R/W |
 
 ## Referenced but not run locally
 
@@ -44,6 +47,8 @@ none of their code is redistributed here.
 | [SpiwalObsessed/iOS-AI-PoC-Collection](https://github.com/SpiwalObsessed/iOS-AI-PoC-Collection) | IPSW-diff reports and PoC scaffolding |
 | [reyyanbereka2010-dotcom/sptm-dart-diff](https://github.com/reyyanbereka2010-dotcom/sptm-dart-diff) | SPTM/DART diff analysis |
 | [Guigui357/ios27-exploit](https://github.com/Guigui357/ios27-exploit) | Swift shellcode executor with JIT entitlements; not a kernel primitive |
+| [0xjohnnydev/ios-research-tracker](https://github.com/0xjohnnydev/ios-research-tracker) | Curated iOS jailbreak/PoC tracker used to discover leads |
+| [staturnzz/momentarius](https://github.com/staturnzz/momentarius) | A12/A13 PPL bypass; not applicable to the A19 target |
 
 ## Notes
 

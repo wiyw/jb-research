@@ -26,6 +26,9 @@ REPOS=(
   "arch-patch-analysis|https://github.com/Arch087146/iOS-27.0.1-27.2-jailbreak-patch-analysis|"
   "sptm-research|https://github.com/IvanIVGrozny/iOS27.0.1-SPTM-Research|"
   "liter8|https://github.com/Xplo8E/Liter8|"
+  "machokit|https://github.com/p-x9/MachOKit|"
+  "worse-query|https://github.com/forcequitOS/worse_query|"
+  "airlift|https://github.com/0xjohnnydev/airlift|"
 )
 
 for entry in "${REPOS[@]}"; do

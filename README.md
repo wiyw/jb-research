@@ -301,6 +301,7 @@ guest bootstrap and run the harness per [testing.md](docs/testing.md).
 | [testing.md](docs/testing.md) | End-to-end vphone harness build, sweep, summarization, and decompile flow |
 | [public-sources.md](docs/public-sources.md) | Public iOS 27.0.1 research repositories consulted or tried |
 | [iosurface-uaf-panic.md](docs/iosurface-uaf-panic.md) | Observed IOSurface UAF kernel panic and its limits |
+| [kernel-probe-results.md](docs/kernel-probe-results.md) | Summary of local kernel probes and KWR assessment |
 | [analysis.md](docs/analysis.md) | Generate and read the version diff reports |
 | [assessment.md](docs/assessment.md) | AppIntents binary diff and security assessment (27.0.1 to 27.2) |
 | [findings.md](docs/findings.md) | Curated 27.0.1 to 27.2 release diff highlights |
