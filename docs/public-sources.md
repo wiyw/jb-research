@@ -21,6 +21,9 @@ none of their code is redistributed here.
 | [p-x9/MachOKit](https://github.com/p-x9/MachOKit) | Swift Mach-O and dyld-cache parser | Useful tooling reference; no kernel primitive |
 | [forcequitOS/worse_query](https://github.com/forcequitOS/worse_query) | App Group container sandbox escape | Chain step only; no kernel R/W |
 | [0xjohnnydev/airlift](https://github.com/0xjohnnydev/airlift) | AirTraffic/AFC sandbox escape | Chain step only; no kernel R/W |
+| [jaycetheog081-ux/27write](https://github.com/jaycetheog081-ux/27write) | CVE-2026-112507 research harness | Simulated KRW and pipe conversion; the real OOB trigger is missing |
+| [AzozzALFiras/iOS-Research](https://github.com/AzozzALFiras/iOS-Research) | IOSurface UAF + vm_remap kread research | Claims kread achieved on 27.0.1; kwrite still blocked; not independently reproduced here |
+| [lostfnm/hotd0g](https://github.com/lostfnm/hotd0g) | Bookmark-resolution sandbox escape | Gains mobile containers/media/library; not kernel R/W or root |
 
 ## Referenced but not run locally
 

@@ -29,6 +29,9 @@ REPOS=(
   "machokit|https://github.com/p-x9/MachOKit|"
   "worse-query|https://github.com/forcequitOS/worse_query|"
   "airlift|https://github.com/0xjohnnydev/airlift|"
+  "27write|https://github.com/jaycetheog081-ux/27write|"
+  "azozz-ios-research|https://github.com/AzozzALFiras/iOS-Research|"
+  "hotd0g|https://github.com/lostfnm/hotd0g|"
 )
 
 for entry in "${REPOS[@]}"; do

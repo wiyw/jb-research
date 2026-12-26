@@ -136,6 +136,39 @@ static int sweep(void) {
     return 0;
 }
 
+static int sweep_file(const char *path) {
+    static const int values[] = {0, 1, 7, 8, 16, 64, 256, 65535, -1};
+    FILE *handle = fopen(path, "r");
+    if (!handle) {
+        perror(path);
+        return 1;
+    }
+    char name[256];
+    while (fgets(name, sizeof(name), handle)) {
+        name[strcspn(name, "\r\n")] = 0;
+        if (!name[0]) {
+            continue;
+        }
+        VTCompressionSessionRef session = new_session();
+        if (!session) {
+            printf("%s session failed\n", name);
+            continue;
+        }
+        if (strstr(name, "MCTF") && strcmp(name, "EnableMCTF") != 0) {
+            set_boolean(session, "EnableMCTF", 1);
+        }
+        for (size_t i = 0; i < sizeof(values) / sizeof(values[0]); i++) {
+            if (set_number(session, name, values[i]) == noErr) {
+                printf("%s value=%d accepted\n", name, values[i]);
+            }
+        }
+        VTCompressionSessionInvalidate(session);
+        CFRelease(session);
+    }
+    fclose(handle);
+    return 0;
+}
+
 static void encode_callback(void *refcon, void *frame_refcon, OSStatus status,
                             VTEncodeInfoFlags flags, CMSampleBufferRef sample) {
     (void)refcon;
@@ -211,6 +244,9 @@ int main(int argc, char **argv) {
     }
     if (argc - arg == 3 && strcmp(argv[arg], "--fire") == 0) {
         return fire(argv[arg + 1], atoi(argv[arg + 2]));
+    }
+    if (argc - arg == 2 && strcmp(argv[arg], "--props") == 0) {
+        return sweep_file(argv[arg + 1]);
     }
     if (argc == arg) {
         return sweep();

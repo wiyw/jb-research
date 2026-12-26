@@ -4,8 +4,9 @@ Sweeps VideoToolbox HEVC encoder properties on the iOS 27.0.1 test VM, including
 the AVE fields named in the iOS 27.2 advisory.
 
 The default mode sets each property to `0, 1, 2, 7, 8, 16, 64, 256, 65535, -1`
-on a fresh compression session and prints the status and readback. `--fire`
-sets one property and submits four frames.
+on a fresh compression session and prints the status and readback. `--props FILE`
+sweeps one property name per line from a file. `--fire` sets one property and
+submits four frames.
 
 This is an original local PoC, not Cinder27 code.
 

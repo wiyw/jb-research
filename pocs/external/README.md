@@ -28,6 +28,9 @@ record.
 | `machokit/` | [p-x9/MachOKit](https://github.com/p-x9/MachOKit) | Swift Mach-O and dyld-cache parsing library |
 | `worse-query/` | [forcequitOS/worse_query](https://github.com/forcequitOS/worse_query) | App Group container sandbox escape; chain step, not KWR |
 | `airlift/` | [0xjohnnydev/airlift](https://github.com/0xjohnnydev/airlift) | AirTraffic/AFC sandbox escape; chain step, not KWR |
+| `27write/` | [jaycetheog081-ux/27write](https://github.com/jaycetheog081-ux/27write) | CVE-2026-112507 harness; simulated KRW and pipe conversion, no trigger |
+| `azozz-ios-research/` | [AzozzALFiras/iOS-Research](https://github.com/AzozzALFiras/iOS-Research) | 27.0.1 research: claimed kread via IOSurface UAF; kwrite still blocked |
+| `hotd0g/` | [lostfnm/hotd0g](https://github.com/lostfnm/hotd0g) | Sandbox escape for iOS 15-27.3 RC; not a kernel primitive |
 
 `cinder27-local/` is an ignored legacy working tree kept from the earlier
 flattened layout. It is not fetched or updated by `fetch-pocs.sh`.
